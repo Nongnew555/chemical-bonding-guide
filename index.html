@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทที่ 3 พันธะเคมี — คู่มือเรียนฉบับสมบูรณ์ & ห้องทดลองเคลื่อนไหว (Back-of-Class Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090e1a;
+      --bg-card: #111827;
+      --bg-card-alt: #162033;
+      --bg-glass: rgba(17, 24, 39, 0.88);
+      --border-color: #26334d;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-purple: #a78bfa;
+      --base-font: 18px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    html.light {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-card-alt: #eef2f9;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --border-color: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent-cyan: #0284c7;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-purple: #7c3aed;
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.75;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', sans-serif;
+      line-height: 1.35;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Top Control Bar - Designed for Back-of-Class Visibility */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--border-color);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-cyan);
+      color: #090e1a;
+      border-color: var(--accent-cyan);
+    }
+
+    /* Layout Container */
+    .layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 24px;
+      padding: 24px 20px 80px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static !important;
+      }
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 82px;
+      align-self: start;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sidebar-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin-bottom: 12px;
+      padding-left: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1.5px solid transparent;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* Chapter Cards */
+    .chapter {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .chapter.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 16px;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .chapter-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* Back-of-Class TL;DR Box */
+    .tldr-box {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(56, 189, 248, 0.12));
+      border-left: 6px solid var(--accent-amber);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+
+    .tldr-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      color: var(--accent-amber);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tldr-list {
+      margin-left: 22px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tldr-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Grid Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .info-box {
+      background: var(--bg-card-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .info-box h4 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      color: var(--accent-cyan);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+
+    th {
+      background: var(--bg-card-alt);
+      color: var(--accent-cyan);
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--bg-card-alt);
+      border: 2px solid var(--accent-cyan);
+      border-radius: 18px;
+      padding: 22px;
+      margin: 22px 0;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lab-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent-emerald);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .action-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-emerald);
+    }
+
+    .action-btn.selected, .action-btn.primary {
+      background: var(--accent-emerald);
+      color: #062016;
+      border-color: var(--accent-emerald);
+    }
+
+    .action-btn.warn {
+      background: var(--accent-amber);
+      color: #1f1300;
+      border-color: var(--accent-amber);
+    }
+
+    .action-btn.danger {
+      background: var(--accent-rose);
+      color: #2b040c;
+      border-color: var(--accent-rose);
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 100%;
+      background: #060a14;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      display: block;
+    }
+
+    .lab-caption {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-left: 4px solid var(--accent-emerald);
+    }
+
+    /* Fullscreen focus mode for labs */
+    .lab-panel.fullscreen {
+      position: fixed;
+      inset: 16px;
+      z-index: 999;
+      margin: 0;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    }
+
+    /* Footer Navigation */
+    .chapter-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border-color);
+    }
+
+    /* Quiz Styling */
+    .quiz-item {
+      background: var(--bg-card-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-q {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 11px 15px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent-cyan); }
+    .quiz-opt.correct { background: rgba(52, 211, 153, 0.22); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .quiz-opt.wrong { background: rgba(251, 113, 133, 0.2); border-color: var(--accent-rose); color: var(--accent-rose); }
+
+    .quiz-exp {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-cyan);
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    .highlight-cyan { color: var(--accent-cyan); font-weight: 700; }
+    .highlight-amber { color: var(--accent-amber); font-weight: 700; }
+    .highlight-emerald { color: var(--accent-emerald); font-weight: 700; }
+    .highlight-rose { color: var(--accent-rose); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">เคมี ม.4 • บทที่ 3</span>
+      <span class="brand-title">⚛️ พันธะเคมี (Back-of-Class Interactive Edition)</span>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="setFontScale(16)">A- ปกติ</button>
+      <button class="ctrl-btn active" id="btn-font-md" onclick="setFontScale(18)">A กลาง</button>
+      <button class="ctrl-btn" id="btn-font-lg" onclick="setFontScale(21)">🔍 A+ หลังห้อง</button>
+      <button class="ctrl-btn" id="btn-theme" onclick="toggleTheme()">☀️ โหมดสว่าง</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+      <div class="sidebar-title">📚 สารบัญตามชีทเรียน</div>
+      <ul class="nav-list" id="nav-list">
+        <li><button class="nav-btn active" data-target="ch1">1. ลิวอิส &amp; กฎออกเตต</button></li>
+        <li><button class="nav-btn" data-target="ch2">2. พันธะโลหะ (ทะเล e⁻)</button></li>
+        <li><button class="nav-btn" data-target="ch3">3. พันธะไอออนิก &amp; อ่านชื่อ</button></li>
+        <li><button class="nav-btn" data-target="ch4">4. วัฏจักรบอร์น-ฮาเบอร์</button></li>
+        <li><button class="nav-btn" data-target="ch5">5. การละลาย &amp; สมการไอออนิก</button></li>
+        <li><button class="nav-btn" data-target="ch6">6. พันธะโคเวเลนต์ &amp; เรโซแนนซ์</button></li>
+        <li><button class="nav-btn" data-target="ch7">7. ความยาว &amp; พลังงานพันธะ</button></li>
+        <li><button class="nav-btn" data-target="ch8">8. รูปร่างโมเลกุล VSEPR &amp; ขั้ว</button></li>
+        <li><button class="nav-btn" data-target="ch9">9. แรงระหว่างโมเลกุล &amp; ผลึก</button></li>
+        <li><button class="nav-btn" data-target="ch10">📝 แบบฝึกหัดท้ายบท (12 ข้อ)</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+
+      <!-- ================= CHAPTER 1 ================= -->
+      <section class="chapter active" id="ch1">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 1 • หน้า 1–3</span>
+              <h1 class="chapter-title">1. สัญลักษณ์แบบจุดของลิวอิส &amp; กฎออกเตต</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li>พันธะเคมีเกิดจาก <span class="highlight-amber">เวเลนซ์อิเล็กตรอน (Ve)</span> เท่านั้น โดยจำนวนจุดของลิวอิส = <span class="highlight-cyan">เลขหมู่ของธาตุ</span></li>
+              <li><span class="highlight-emerald">กฎออกเตต (Octet Rule):</span> อะตอมพยายามปรับตัวให้มี Ve ครบ <b>8 ตัว</b> เหมือนแก๊สมีตระกูลหมู่ 8 (ยกเว้น He ครบ 2)</li>
+              <li><span class="highlight-rose">โลหะ</span> (IE, EA, EN น้อย) ชอบ <b>ให้ e⁻</b> ส่วน <span class="highlight-cyan">อโลหะ</span> (IE, EA, EN มาก) ชอบ <b>รับหรือแชร์ e⁻</b></li>
+            </ul>
+          </div>
+
+          <div class="grid-3">
+            <div class="info-box">
+              <h4>⚡ IE (Ionization Energy)</h4>
+              <p>พลังงานที่ใช้ <b>ดึง e⁻ ให้หลุดออก</b> จากอะตอม ค่า IE ต่ำ = ให้อิเล็กตรอนง่าย (พบในโลหะ)</p>
+            </div>
+            <div class="info-box">
+              <h4>🧲 EA (Electron Affinity)</h4>
+              <p>พลังงานเมื่ออะตอม <b>รับ e⁻ เพิ่มเข้ามา</b> ค่า EA มาก = รับอิเล็กตรอนเก่ง (พบในอโลหะ)</p>
+            </div>
+            <div class="info-box">
+              <h4>💪 EN (Electronegativity)</h4>
+              <p>ความสามารถในการ <b>ดึงดูดคู่ e⁻ ร่วมพันธะ</b> เข้าหาตัวเอง ค่า EN สูง = หวงอิเล็กตรอน (อโลหะ)</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>หมู่ธาตุ</th>
+                  <th>IA (1)</th>
+                  <th>IIA (2)</th>
+                  <th>IIIA (3)</th>
+                  <th>IVA (4)</th>
+                  <th>VA (5)</th>
+                  <th>VIA (6)</th>
+                  <th>VIIA (7)</th>
+                  <th>VIIIA (8)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>จำนวน Ve (จุด)</b></td>
+                  <td>1 จุด</td>
+                  <td>2 จุด</td>
+                  <td>3 จุด</td>
+                  <td>4 จุด</td>
+                  <td>5 จุด</td>
+                  <td>6 จุด</td>
+                  <td>7 จุด</td>
+                  <td>8 จุด (He=2)</td>
+                </tr>
+                <tr>
+                  <td><b>ตัวอย่างสัญลักษณ์</b></td>
+                  <td class="mono">Na•</td>
+                  <td class="mono">•Mg•</td>
+                  <td class="mono">•Al:</td>
+                  <td class="mono">:C:</td>
+                  <td class="mono">:N:•</td>
+                  <td class="mono">:O::</td>
+                  <td class="mono">:Cl::•</td>
+                  <td class="mono">::Ne::</td>
+                </tr>
+                <tr>
+                  <td><b>แนวโน้มสู่ความเสถียร</b></td>
+                  <td>ให้ 1e⁻</td>
+                  <td>ให้ 2e⁻</td>
+                  <td>ให้ 3e⁻</td>
+                  <td>แชร์ 4e⁻</td>
+                  <td>รับ/แชร์ 3e⁻</td>
+                  <td>รับ/แชร์ 2e⁻</td>
+                  <td>รับ/แชร์ 1e⁻</td>
+                  <td>เสถียรแล้ว</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Lab 1 -->
+          <div class="lab-panel" id="lab1">
+            <div class="lab-header">
+              <div class="lab-title">🧪 ห้องทดลองเคลื่อนไหว: กฎออกเตต &amp; การย้าย/แชร์อิเล็กตรอน</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab1')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls">
+              <button class="action-btn selected" onclick="setLewisPair('NaCl', this)">Na + Cl (ให้-รับ 1e⁻)</button>
+              <button class="action-btn" onclick="setLewisPair('MgO', this)">Mg + O (ให้-รับ 2e⁻)</button>
+              <button class="action-btn" onclick="setLewisPair('Cl2', this)">Cl + Cl (แชร์ 1 คู่)</button>
+              <button class="action-btn" onclick="setLewisPair('O2', this)">O + O (แชร์ 2 คู่)</button>
+              <button class="action-btn" onclick="setLewisPair('N2', this)">N + N (แชร์ 3 คู่)</button>
+              <button class="action-btn primary" onclick="triggerLewisAnim()">▶ รวมตัวให้ครบ 8!</button>
+            </div>
+            <canvas id="canvas-lewis" width="900" height="320"></canvas>
+            <div class="lab-caption" id="caption-lewis">เลือกคู่ธาตุแล้วกด "▶ รวมตัวให้ครบ 8!" เพื่อดูการเคลื่อนที่ของเวเลนซ์อิเล็กตรอน</div>
+          </div>
+
+          <div class="chapter-footer">
+            <span></span>
+            <button class="action-btn primary" onclick="goChapter('ch2')">บทถัดไป: พันธะโลหะ ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 2 ================= -->
+      <section class="chapter" id="ch2">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 1 • หน้า 4–5</span>
+              <h1 class="chapter-title">2. พันธะโลหะ &amp; แบบจำลองทะเลอิเล็กตรอน</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li>อะตอมโลหะมี <span class="highlight-amber">ค่า IE ต่ำมาก</span> ทำให้ Ve หลุดออกมาวิ่งอิสระทั่วทั้งก้อนโลหะ เรียกว่า <span class="highlight-cyan">ทะเลอิเล็กตรอน (Electron Sea)</span></li>
+              <li>กลุ่มหมอก Ve อิสระทำหน้าที่เป็น "กาวไฟฟ้า" ยึดไอออนบวกทุกทิศทาง ทำให้โลหะ <span class="highlight-emerald">นำไฟฟ้า/ความร้อนได้ดี และผิวมันวาว</span></li>
+              <li>เมื่อทุบด้วยค้อน ชั้นไอออนบวกแค่ <span class="highlight-rose">เลื่อนไถล</span> ไปตามทะเลอิเล็กตรอนโดยไม่หลุดออกจากกัน จึงตีเป็นแผ่นหรือดึงเป็นเส้นได้</li>
+            </ul>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>✨ สมบัติสำคัญ 5 ข้อของโลหะตามชีท</h4>
+              <ol style="margin-left: 20px;">
+                <li><b>สถานะของแข็งในภาวะปกติ</b> (ยกเว้น <b>ปรอท Hg</b> เป็นของเหลว)</li>
+                <li><b>จุดหลอมเหลวและจุดเดือดสูง</b> เพราะพันธะโลหะยึดเหนี่ยวแข็งแรง</li>
+                <li><b>ผิวมันวาวและสะท้อนแสงได้</b> เพราะ Ve อิสระรับและคายคลื่นแสงได้</li>
+                <li><b>นำไฟฟ้าและความร้อนได้ดี</b> เพราะ Ve วิ่งส่งต่อพลังงานได้ตลอดชิ้น</li>
+                <li><b>ตีเป็นแผ่นบาง / ดึงเป็นเส้นยาวได้</b> ชั้นอะตอมเลื่อนไถลได้โดยไม่แตก</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>⚖️ เปรียบเทียบความแข็งแรงพันธะโลหะ</h4>
+              <p>ในชีทหน้า 4 ยกตัวอย่าง <span class="highlight-cyan">Fe²⁺ (+2e⁻)</span> เทียบกับ <span class="highlight-amber">Fe³⁺ (+3e⁻)</span>:</p>
+              <p style="margin-top:8px;">ยิ่งอะตอมโลหะปล่อย Ve อิสระออกมามาก และไอออนบวกมีประจุสูง แรงดึงดูดในทะเลอิเล็กตรอนจะยิ่ง <b>แข็งแรงมากขึ้น</b> (จุดเดือด/หลอมเหลวสูงขึ้น)</p>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 2 -->
+          <div class="lab-panel" id="lab2">
+            <div class="lab-header">
+              <div class="lab-title">🧪 ห้องทดลองเคลื่อนไหว: ทะเลอิเล็กตรอนของโลหะ</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab2')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls">
+              <button class="action-btn warn" onclick="hammerMetal()">🔨 ทุบด้วยค้อน (เลื่อนไถล)</button>
+              <button class="action-btn" id="btn-metal-elec" onclick="toggleMetalElec()">⚡ ปล่อยกระแสไฟฟ้า: ปิด</button>
+              <button class="action-btn" id="btn-metal-light" onclick="toggleMetalLight()">🔦 ฉายแสง (สะท้อนมันวาว): ปิด</button>
+              <button class="action-btn" onclick="resetMetal()">↺ รีเซ็ต</button>
+            </div>
+            <canvas id="canvas-metal" width="900" height="320"></canvas>
+            <div class="lab-caption" id="caption-metal">สังเกตอิเล็กตรอนสีฟ้า (e⁻) วิ่งอิสระรอบไอออนบวกสีทอง (+) ลองกด "🔨 ทุบด้วยค้อน" ดูการเลื่อนไถลของชั้นอะตอม</div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch1')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch3')">บทถัดไป: พันธะไอออนิก ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 3 ================= -->
+      <section class="chapter" id="ch3">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 1 • หน้า 6–12</span>
+              <h1 class="chapter-title">3. พันธะไอออนิก การเขียนสูตร &amp; การเรียกชื่อ</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li>เกิดจาก <span class="highlight-amber">โลหะจ่าย e⁻ (เป็นไอออนบวก)</span> + <span class="highlight-cyan">อโลหะรับ e⁻ (เป็นไอออนลบ)</span> ยึดกันด้วยแรงดึงดูดทางไฟฟ้า</li>
+              <li>สารประกอบไอออนิก <span class="highlight-rose">ไม่มีสูตรโมเลกุล</span> มีเฉพาะ <b>สูตรเอมพิริคัล (สูตรอย่างง่าย)</b> ใช้หลัก "ไขว้ประจุให้ผลรวมเป็น 0"</li>
+              <li>การอ่านชื่อ: อ่าน <b>ไอออนบวก + ไอออนลบ (ลงท้าย -ได์)</b> ถ้าเป็นโลหะแทรนซิชันที่มีหลายประจุ ต้องใส่ <span class="highlight-emerald">เลขโรมันในวงเล็บ</span></li>
+            </ul>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>🧊 โครงผลึกไอออนิก 3 มิติ (หน้า 8)</h4>
+              <ul style="margin-left: 20px;">
+                <li><b>NaCl (โซเดียมคลอไรด์):</b> อัตราส่วน <span class="mono">Na⁺ : Cl⁻ = 6 : 6 → 1 : 1</span></li>
+                <li><b>CaF₂ (แคลเซียมฟลูออไรด์):</b> อัตราส่วน <span class="mono">Ca²⁺ : F⁻ = 4 : 8 → 1 : 2</span></li>
+                <li><b>ZnS (ซิงค์ซัลไฟด์):</b> อัตราส่วน <span class="mono">1 : 1</span></li>
+                <li><b>CsCl (ซีเซียมคลอไรด์):</b> <span class="mono">Cs⁺</span> อยู่ตรงกลางล้อมรอบด้วย <span class="mono">Cl⁻</span> 8 มุม (<span class="mono">1 : 1</span>)</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>🏷️ กฎเหล็กการเรียกชื่อสารไอออนิก</h4>
+              <ul style="margin-left: 20px;">
+                <li>ไอออนลบเดี่ยวเปลี่ยนท้ายเป็น <b>-ได์ (-ide)</b> เช่น คลอไรด์, ออกไซด์, ซัลไฟด์</li>
+                <li>กลุ่มอะตอมที่มีมากกว่า 1 ตัวเวลาไขว้ประจุ <b>ต้องใส่วงเล็บ</b> เช่น <span class="mono">Ca₃(PO₄)₂</span></li>
+                <li>โลหะแทรนซิชันระบุเลขโรมัน เช่น <span class="mono">Fe₂O₃</span> = <b>ไอร์ออน (III) ออกไซด์</b>, <span class="mono">Cu₂S</span> = <b>คอปเปอร์ (I) ซัลไฟด์</b></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ไอออนกลุ่มอะตอม</th>
+                  <th>ชื่อภาษาไทย</th>
+                  <th>ไอออนกลุ่มอะตอม</th>
+                  <th>ชื่อภาษาไทย</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">NH₄⁺</td><td>แอมโมเนียมไอออน</td><td class="mono">MnO₄⁻</td><td>เปอร์แมงกาเนตไอออน</td></tr>
+                <tr><td class="mono">OH⁻</td><td>ไฮดรอกไซด์ไอออน</td><td class="mono">CrO₄²⁻ / Cr₂O₇²⁻</td><td>โครเมต / ไดโครเมตไอออน</td></tr>
+                <tr><td class="mono">NO₂⁻ / NO₃⁻</td><td>ไนไตรต์ / ไนเตรตไอออน</td><td class="mono">CN⁻</td><td>ไซยาไนด์ไอออน</td></tr>
+                <tr><td class="mono">SO₃²⁻ / SO₄²⁻</td><td>ซัลไฟต์ / ซัลเฟตไอออน</td><td class="mono">ClO⁻ / ClO₃⁻</td><td>ไฮโปคลอไรต์ / คลอเรตไอออน</td></tr>
+                <tr><td class="mono">CO₃²⁻ / HCO₃⁻</td><td>คาร์บอเนต / ไฮโดรเจนคาร์บอเนต</td><td class="mono">PO₄³⁻ / HPO₄²⁻</td><td>ฟอสเฟต / ไฮโดรเจนฟอสเฟต</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Lab 3: Formula Crosser -->
+          <div class="lab-panel" id="lab3">
+            <div class="lab-header">
+              <div class="lab-title">🧪 เครื่องมือจำลอง: ไขว้ประจุเขียนสูตร &amp; อ่านชื่ออัตโนมัติ</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab3')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="grid-2" style="margin: 10px 0;">
+              <div>
+                <label style="font-weight:700; color:var(--accent-amber);">1. เลือกไอออนบวก (Cation):</label>
+                <select id="sel-cation" onchange="updateIonicFormula()" style="width:100%; padding:10px; border-radius:10px; margin-top:6px; font-size:1rem; background:var(--bg-card); color:var(--text-primary); border:1.5px solid var(--border-color);">
+                  <option value="Na|1|โซเดียม|Sodium">Na⁺ (โซเดียมไอออน)</option>
+                  <option value="Mg|2|แมกนีเซียม|Magnesium">Mg²⁺ (แมกนีเซียมไอออน)</option>
+                  <option value="Al|3|อะลูมิเนียม|Aluminium">Al³⁺ (อะลูมิเนียมไอออน)</option>
+                  <option value="Ca|2|แคลเซียม|Calcium">Ca²⁺ (แคลเซียมไอออน)</option>
+                  <option value="Fe|2|ไอร์ออน (II)|Iron (II)">Fe²⁺ (ไอร์ออน (II) ไอออน)</option>
+                  <option value="Fe|3|ไอร์ออน (III)|Iron (III)">Fe³⁺ (ไอร์ออน (III) ไอออน)</option>
+                  <option value="Cu|1|คอปเปอร์ (I)|Copper (I)">Cu⁺ (คอปเปอร์ (I) ไอออน)</option>
+                  <option value="Pb|4|เลด (IV)|Lead (IV)">Pb⁴⁺ (เลด (IV) ไอออน)</option>
+                  <option value="NH4|1|แอมโมเนียม|Ammonium|poly">NH₄⁺ (แอมโมเนียมไอออน)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-weight:700; color:var(--accent-cyan);">2. เลือกไอออนลบ (Anion):</label>
+                <select id="sel-anion" onchange="updateIonicFormula()" style="width:100%; padding:10px; border-radius:10px; margin-top:6px; font-size:1rem; background:var(--bg-card); color:var(--text-primary); border:1.5px solid var(--border-color);">
+                  <option value="Cl|1|คลอไรด์|chloride">Cl⁻ (คลอไรด์ไอออน)</option>
+                  <option value="O|2|ออกไซด์|oxide">O²⁻ (ออกไซด์ไอออน)</option>
+                  <option value="S|2|ซัลไฟด์|sulfide">S²⁻ (ซัลไฟด์ไอออน)</option>
+                  <option value="N|3|ไนไตรด์|nitride">N³⁻ (ไนไตรด์ไอออน)</option>
+                  <option value="OH|1|ไฮดรอกไซด์|hydroxide|poly">OH⁻ (ไฮดรอกไซด์ไอออน)</option>
+                  <option value="NO3|1|ไนเตรต|nitrate|poly">NO₃⁻ (ไนเตรตไอออน)</option>
+                  <option value="SO4|2|ซัลเฟต|sulfate|poly">SO₄²⁻ (ซัลเฟตไอออน)</option>
+                  <option value="CO3|2|คาร์บอเนต|carbonate|poly">CO₃²⁻ (คาร์บอเนตไอออน)</option>
+                  <option value="PO4|3|ฟอสเฟต|phosphate|poly">PO₄³⁻ (ฟอสเฟตไอออน)</option>
+                </select>
+              </div>
+            </div>
+            <div id="ionic-result-box" style="background:var(--bg-card); padding:20px; border-radius:14px; text-align:center; border:1.5px solid var(--border-color);">
+              <div style="font-size:1.05rem; color:var(--text-muted);" id="ionic-step-text">Na⁺ + Cl⁻ → ไขว้ประจุ 1 : 1</div>
+              <div style="font-size:2.4rem; font-weight:800; color:var(--accent-emerald); margin:6px 0;" class="mono" id="ionic-formula-out">NaCl</div>
+              <div style="font-size:1.25rem; font-weight:700; color:var(--text-primary);" id="ionic-name-out">โซเดียมคลอไรด์ (Sodium chloride)</div>
+            </div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch2')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch4')">บทถัดไป: วัฏจักรบอร์น-ฮาเบอร์ ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 4 ================= -->
+      <section class="chapter" id="ch4">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 1 • หน้า 13–17</span>
+              <h1 class="chapter-title">4. พลังงานกับการเกิดสารไอออนิก (วัฏจักรบอร์น-ฮาเบอร์)</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li><span class="highlight-rose">สลายพันธะ = ดูดพลังงาน (+)</span> ส่วน <span class="highlight-cyan">สร้างพันธะ = คายพลังงาน (-)</span></li>
+              <li><b>วัฏจักรบอร์น-ฮาเบอร์:</b> พลังงานรวมทุกขั้นตอนย่อย (5 ขั้น) = พลังงานการเกิดสารประกอบ (<span class="mono">ΔH_f</span>)</li>
+              <li>สูตรจำแม่น: <span class="mono highlight-amber">ΔH_f = H_sub + IE + H_dis + EA + Lattice</span> (ระวัง! ถ้าอโลหะใช้ ½ โมล ต้องคูณ ½ ที่ H_dis ด้วย)</li>
+            </ul>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ขั้นที่</th>
+                  <th>ชนิดพลังงาน</th>
+                  <th>สมการตัวอย่าง (การเกิด NaCl 1 mol)</th>
+                  <th>ดูด / คาย</th>
+                  <th>ค่า (kJ/mol)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>1</b></td>
+                  <td>พลังงานการระเหิด (<span class="mono">H_sub</span>)</td>
+                  <td class="mono">Na(s) → Na(g)</td>
+                  <td><span class="highlight-rose">ดูด (+)</span></td>
+                  <td class="mono">+107</td>
+                </tr>
+                <tr>
+                  <td><b>2</b></td>
+                  <td>พลังงานไอออไนเซชัน (<span class="mono">IE₁</span>)</td>
+                  <td class="mono">Na(g) → Na⁺(g) + e⁻</td>
+                  <td><span class="highlight-rose">ดูด (+)</span></td>
+                  <td class="mono">+496</td>
+                </tr>
+                <tr>
+                  <td><b>3</b></td>
+                  <td>พลังงานสลายพันธะ (<span class="mono">½ H_dis</span>)</td>
+                  <td class="mono">½Cl₂(g) → Cl(g)</td>
+                  <td><span class="highlight-rose">ดูด (+)</span></td>
+                  <td class="mono">+121</td>
+                </tr>
+                <tr>
+                  <td><b>4</b></td>
+                  <td>สัมพรรคภาพอิเล็กตรอน (<span class="mono">EA</span>)</td>
+                  <td class="mono">Cl(g) + e⁻ → Cl⁻(g)</td>
+                  <td><span class="highlight-cyan">คาย (-)</span></td>
+                  <td class="mono">-349</td>
+                </tr>
+                <tr>
+                  <td><b>5</b></td>
+                  <td>พลังงานแลตทิช (<span class="mono">Lattice</span>)</td>
+                  <td class="mono">Na⁺(g) + Cl⁻(g) → NaCl(s)</td>
+                  <td><span class="highlight-cyan">คาย (-)</span></td>
+                  <td class="mono">-787</td>
+                </tr>
+                <tr style="background:rgba(52,211,153,0.1);">
+                  <td colspan="2"><b>ปฏิกิริยารวม (<span class="mono">ΔH_f</span>)</b></td>
+                  <td class="mono"><b>Na(s) + ½Cl₂(g) → NaCl(s)</b></td>
+                  <td><b>คายสุทธิ</b></td>
+                  <td class="mono"><b>-412</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Lab 4: Born-Haber Visualizer -->
+          <div class="lab-panel" id="lab4">
+            <div class="lab-header">
+              <div class="lab-title">🧪 กราฟขั้นบันไดพลังงาน: วัฏจักรบอร์น-ฮาเบอร์</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab4')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls">
+              <button class="action-btn selected" id="bh-nacl" onclick="setBHCompound('NaCl')">ตัวอย่าง NaCl (-412 kJ)</button>
+              <button class="action-btn" id="bh-csf" onclick="setBHCompound('CsF')">โจทย์ในชีท CsF (-555.5 kJ)</button>
+              <button class="action-btn primary" onclick="stepBH()">▶ กดทีละขั้น (ขั้นที่ <span id="bh-step-num">5</span>/5)</button>
+              <button class="action-btn" onclick="resetBH()">↺ เริ่มขั้นที่ 0</button>
+            </div>
+            <canvas id="canvas-bh" width="900" height="350"></canvas>
+            <div class="lab-caption" id="caption-bh">ลูกศรชี้ขึ้น (สีแดง) = ดูดพลังงาน (+) | ลูกศรชี้ลง (สีฟ้า) = คายพลังงาน (-)</div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch3')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch5')">บทถัดไป: การละลาย &amp; สมการไอออนิก ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 5 ================= -->
+      <section class="chapter" id="ch5">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 1 • หน้า 18–24</span>
+              <h1 class="chapter-title">5. สมบัติสารไอออนิก การละลาย &amp; สมการไอออนิกสุทธิ</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li><b>ผลึกเปราะ:</b> เมื่อทุบ ไอออนประจุ <span class="highlight-rose">ชนิดเดียวกันเลื่อนมาตรงกัน</span> จึงเกิดแรงผลักจนผลึกแตก!</li>
+              <li><b>พลังงานการละลาย:</b> ดูด <span class="mono">Lattice</span> (แยกผลึก) + คาย <span class="mono">Hydration</span> (น้ำล้อมรอบ) → ถ้า <span class="highlight-amber">Hydration &gt; Lattice</span> = คายร้อน (อุณหภูมิสูงขึ้น)</li>
+              <li><b>สมการไอออนิกสุทธิ:</b> เขียนเฉพาะไอออนที่จับกันเกิด <span class="highlight-emerald">ตะกอน (s), แก๊ส (g) หรือน้ำ (l)</span> ตัดตัวที่ไม่เปลี่ยนแปลงทิ้ง</li>
+            </ul>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>🌡️ การเปรียบเทียบพลังงานการละลาย (หน้า 19–20)</h4>
+              <ul style="margin-left: 20px;">
+                <li><b>Lattice &lt; Hydration:</b> ละลายแบบ <span class="highlight-rose">คายพลังงาน</span> → อุณหภูมิสูงขึ้น (เช่น <b>LiBr</b> 28°C → 33°C, <b>สาร D</b> ในกราฟ) ละลายได้ดีที่อุณหภูมิต่ำ</li>
+                <li><b>Lattice &gt; Hydration:</b> ละลายแบบ <span class="highlight-cyan">ดูดพลังงาน</span> → อุณหภูมิลดลง (เช่น <b>KBr</b> 28°C → 24°C, <b>AgNO₃</b> +23 kJ/mol, <b>สาร A, B, C</b>) ละลายได้ดีที่อุณหภูมิสูง</li>
+                <li><b>Lattice &gt;&gt;&gt; Hydration:</b> ไม่ละลายน้ำ (เกิดตะกอน)</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>🧪 หลักการทำนายตะกอนอย่างไว (หน้า 22–23)</h4>
+              <ul style="margin-left: 20px;">
+                <li><b>ละลายน้ำเสมอ (ไม่ตกตะกอน):</b> หมู่ <b>IA</b> (<span class="mono">Li⁺, Na⁺, K⁺</span>), <span class="mono">NH₄⁺</span>, <span class="mono">NO₃⁻</span>, <span class="mono">ClO₃⁻</span>, <span class="mono">ClO₄⁻</span>, <span class="mono">CH₃COO⁻</span></li>
+                <li><b>คลอไรด์ (Cl⁻, Br⁻, I⁻):</b> ละลายหมด ยกเว้น <span class="highlight-rose">Ag⁺, Pb²⁺, Hg₂²⁺</span></li>
+                <li><b>ซัลเฟต (SO₄²⁻):</b> ละลายหมด ยกเว้น <span class="highlight-rose">Pb²⁺, Sr²⁺, Ba²⁺</span> (Ca²⁺, Ag⁺ น้อย)</li>
+                <li><b>CO₃²⁻, PO₄³⁻, S²⁻, OH⁻:</b> มัก <b>ไม่ละลายน้ำ</b> ยกเว้นจับกับหมู่ IA และ NH₄⁺</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 5: Crystal Shatter & Solubility -->
+          <div class="lab-panel" id="lab5">
+            <div class="lab-header">
+              <div class="lab-title">🧪 ห้องทดลองเคลื่อนไหว: ทุบผลึกไอออนิก &amp; ละลายน้ำวัดอุณหภูมิ</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab5')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls">
+              <button class="action-btn danger" onclick="setIonicSim('shatter')">🔨 ทุบผลึกไอออนิก (ดูแรงผลัก)</button>
+              <button class="action-btn warn" onclick="setIonicSim('libr')">🔥 ละลาย LiBr (คายพลังงาน 28→33°C)</button>
+              <button class="action-btn selected" onclick="setIonicSim('kbr')">❄️ ละลาย KBr (ดูดพลังงาน 28→24°C)</button>
+              <button class="action-btn primary" onclick="triggerIonicSim()">▶ เริ่มจำลอง!</button>
+            </div>
+            <canvas id="canvas-ionic-prop" width="900" height="320"></canvas>
+            <div class="lab-caption" id="caption-ionic-prop">เลือกการทดลองด้านบนแล้วกด "▶ เริ่มจำลอง!" เพื่อดูพฤติกรรมระดับอนุภาค</div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch4')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch6')">บทถัดไป: พันธะโคเวเลนต์ ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 6 ================= -->
+      <section class="chapter" id="ch6">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 2 • หน้า 1–8</span>
+              <h1 class="chapter-title">6. พันธะโคเวเลนต์ โครงสร้างลิวอิส &amp; การเรียกชื่อ</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li>เกิดจาก <span class="highlight-cyan">อโลหะ + อโลหะ</span> (ค่า EN สูงทั้งคู่ ไม่ยอมเสีย e⁻) จึงใช้ <span class="highlight-amber">เวเลนซ์อิเล็กตรอนร่วมกันเป็นคู่ๆ</span></li>
+              <li>มี 3 ชนิด: <b>พันธะเดี่ยว (1 คู่)</b>, <b>พันธะคู่ (2 คู่)</b>, <b>พันธะสาม (3 คู่)</b> และมี <b>โคออร์ดิเนตโคเวเลนต์</b> (ฝ่ายเดียวให้ยืมทั้งคู่ เช่น <span class="mono">NH₄⁺</span>)</li>
+              <li>การอ่านชื่อ: <b>จำนวนอะตอม(ภาษากรีก) + ชื่อธาตุแรก + จำนวนอะตอม + ชื่อธาตุหลัง(-ได์)</b> (ธาตุแรกมี 1 ตัว ไม่ต้องใส่ mono)</li>
+            </ul>
+          </div>
+
+          <div class="grid-3">
+            <div class="info-box">
+              <h4>✅ ครบออกเตต (8e⁻)</h4>
+              <p>เช่น <span class="mono">CH₄, NH₃, H₂O, CO₂, N₂, HCN</span> อะตอมกลางมีอิเล็กตรอนรอบตัวครบ 8 ตัวพอดี</p>
+            </div>
+            <div class="info-box">
+              <h4>⬇️ น้อยกว่าออกเตต (&lt;8e⁻)</h4>
+              <p>ยกเว้นสำคัญในชีท: <b><span class="mono">BeCl₂</span></b> (รอบ Be มี 4e⁻) และ <b><span class="mono">BF₃</span></b> (รอบ B มี 6e⁻)</p>
+            </div>
+            <div class="info-box">
+              <h4>⬆️ เกินออกเตต (&gt;8e⁻)</h4>
+              <p>เกิดในธาตุคาบ 3 ขึ้นไป เช่น <b><span class="mono">PCl₅</span></b> (10e⁻) และ <b><span class="mono">SF₆</span></b> (12e⁻)</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>🔄 โครงสร้างเรโซแนนซ์ (Resonance - หน้า 7)</h4>
+              <p>การสลับตำแหน่งของพันธะคู่/เดี่ยวในโมเลกุลเดิมโดยที่ตำแหน่งอะตอมยังอยู่ที่เดิม ทำให้เขียนโครงสร้างได้หลายแบบ เช่น <span class="mono">O₃, SO₂, SO₃, NO₂⁻, NO₃⁻, CO₃²⁻, C₆H₆</span></p>
+            </div>
+            <div class="info-box">
+              <h4>🇬🇷 จำนวนอะตอมภาษากรีก (หน้า 8)</h4>
+              <p class="mono" style="font-size:0.95rem;">
+                1 = mono (มอนอ) | 2 = di (ได) | 3 = tri (ไตร)<br>
+                4 = tetra (เตตระ) | 5 = penta (เพนตะ) | 6 = hexa (เฮกซะ)<br>
+                7 = hepta | 8 = octa | 9 = nona | 10 = deca<br>
+                <span class="highlight-amber">*ออกไซด์ตัดสระท้ายออก:</span> <span class="mono">CO</span> = คาร์บอนมอนอกไซด์, <span class="mono">N₂O₄</span> = ไดไนโตรเจนเตตรอกไซด์
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 6: H2 Potential Energy Curve -->
+          <div class="lab-panel" id="lab6">
+            <div class="lab-header">
+              <div class="lab-title">🧪 กราฟพลังงานศักย์การเกิดโมเลกุล H₂ (ชีทชุดที่ 2 หน้า 1)</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab6')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls" style="align-items:center;">
+              <label style="font-weight:700;">เลื่อนระยะห่างระหว่างนิวเคลียส (pm): <span id="h2-dist-val" class="highlight-cyan mono">74 pm</span></label>
+              <input type="range" id="h2-slider" min="35" max="200" value="74" oninput="drawH2Graph()" style="flex:1; min-width:200px; accent-color:var(--accent-cyan);">
+              <button class="action-btn primary" onclick="document.getElementById('h2-slider').value=74; drawH2Graph();">🎯 จุดเสถียร (74 pm)</button>
+            </div>
+            <canvas id="canvas-h2" width="900" height="310"></canvas>
+            <div class="lab-caption" id="caption-h2">ที่ระยะ 74 pm พลังงานศักย์ต่ำสุด (-436 kJ/mol) แรงดึงดูดสมดุลกับแรงผลัก → เกิดพันธะโคเวเลนต์เสถียร!</div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch5')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch7')">บทถัดไป: ความยาว &amp; พลังงานพันธะ ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 7 ================= -->
+      <section class="chapter" id="ch7">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 2 • หน้า 9–12</span>
+              <h1 class="chapter-title">7. ความยาวพันธะ &amp; พลังงานพันธะ</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li><b>ความยาวพันธะ:</b> <span class="highlight-cyan">พันธะเดี่ยว &gt; พันธะคู่ &gt; พันธะสาม</span> (ยิ่งแชร์หลายคู่ ยิ่งดึงเข้าใกล้กันมาก จึงสั้นลง)</li>
+              <li><b>พลังงานพันธะ:</b> <span class="highlight-amber">พันธะสาม &gt; พันธะคู่ &gt; พันธะเดี่ยว</span> (ยิ่งสั้น ยิ่งแน่น ต้องใช้พลังงานสลายมาก)</li>
+              <li><b>สูตรคำนวณ ΔH ปฏิกิริยา:</b> <span class="mono highlight-emerald">ΔH = ΣE(สลายพันธะสารตั้งต้น) - ΣE(สร้างพันธะผลิตภัณฑ์)</span></li>
+            </ul>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>พันธะ</th>
+                  <th>ความยาว (pm)</th>
+                  <th>พลังงาน (kJ/mol)</th>
+                  <th>พันธะ</th>
+                  <th>ความยาว (pm)</th>
+                  <th>พลังงาน (kJ/mol)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">H–H</td><td>74</td><td>436</td><td class="mono">C–C</td><td>154</td><td>348</td></tr>
+                <tr><td class="mono">H–F</td><td>92</td><td>567</td><td class="mono">C=C</td><td>134</td><td>614</td></tr>
+                <tr><td class="mono">H–Cl</td><td>128</td><td>431</td><td class="mono">C≡C</td><td>120</td><td>839</td></tr>
+                <tr><td class="mono">H–Br</td><td>141</td><td>366</td><td class="mono">C–H</td><td>108</td><td>413</td></tr>
+                <tr><td class="mono">H–I</td><td>160</td><td>298</td><td class="mono">C=O</td><td>122</td><td>804</td></tr>
+                <tr><td class="mono">H–O</td><td>97</td><td>463</td><td class="mono">O=O</td><td>121</td><td>498</td></tr>
+                <tr><td class="mono">Cl–Cl</td><td>199</td><td>243</td><td class="mono">N≡N</td><td>110</td><td>945</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-box">
+            <h4>🧮 ตัวอย่างโจทย์คำนวณจากชีทหน้า 10: การเผาไหม้เอทิลีน (<span class="mono">C₂H₄</span>)</h4>
+            <p class="mono" style="margin:6px 0; color:var(--accent-amber);">C₂H₄(g) + 3O₂(g) → 2CO₂(g) + 2H₂O(g)</p>
+            <ul style="margin-left: 20px;">
+              <li><b>1. สลายพันธะสารตั้งต้น (ดูด +):</b> [1(C=C) + 4(C–H)] + 3(O=O) = [614 + 4(413)] + 3(498) = 2,266 + 1,494 = <b>+3,760 kJ</b></li>
+              <li><b>2. สร้างพันธะผลิตภัณฑ์ (คาย -):</b> 2[2(C=O)] + 2[2(O–H)] = 4(804) + 4(463) = 3,216 + 1,852 = <b>-5,068 kJ</b></li>
+              <li><b>3. พลังงานสุทธิ (ΔH):</b> 3,760 - 5,068 = <span class="highlight-emerald"><b>-1,308 kJ/mol (คายพลังงาน)</b></span></li>
+            </ul>
+          </div>
+
+          <!-- Interactive Lab 7: Bond Order Comparator -->
+          <div class="lab-panel" id="lab7">
+            <div class="lab-header">
+              <div class="lab-title">🧪 เปรียบเทียบความยาว &amp; ความแข็งแรงของพันธะเดี่ยว / คู่ / สาม</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab7')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls">
+              <button class="action-btn selected" onclick="setBondType(1, this)">พันธะเดี่ยว C–C (154 pm | 348 kJ)</button>
+              <button class="action-btn" onclick="setBondType(2, this)">พันธะคู่ C=C (134 pm | 614 kJ)</button>
+              <button class="action-btn" onclick="setBondType(3, this)">พันธะสาม C≡C (120 pm | 839 kJ)</button>
+            </div>
+            <canvas id="canvas-bond" width="900" height="240"></canvas>
+            <div class="lab-caption" id="caption-bond">พันธะเดี่ยว C–C: อิเล็กตรอนร่วมกัน 1 คู่ ระยะห่างมากที่สุด (154 pm) จึงสลายง่ายที่สุด</div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch6')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch8')">บทถัดไป: รูปร่างโมเลกุล VSEPR ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 8 ================= -->
+      <section class="chapter" id="ch8">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 2 • หน้า 13–18</span>
+              <h1 class="chapter-title">8. รูปร่างโมเลกุลโคเวเลนต์ (VSEPR) &amp; สภาพขั้วโมเลกุล</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li><b>สูตรลัดหา ABₓEᵧ:</b> 1) ดูหมู่ของอะตอมกลาง (A) → 2) หักจุดตามแขนที่เกาะ (Bₓ) → 3) จุดที่เหลือจับคู่ได้เป็นคู่โดดเดี่ยว (Eᵧ)</li>
+              <li><b>แรงผลัก VSEPR:</b> คู่โดดเดี่ยว (Lone pair) ผลักแรงกว่าแขนพันธะ ทำให้มุมหุบแคบลง (เช่น <span class="mono">CH₄</span> 109.5° → <span class="mono">NH₃</span> 107° → <span class="mono">H₂O</span> 104.5°)</li>
+              <li><b>สภาพขั้วโมเลกุล:</b> อะตอมกลางไม่มี E และล้อมรอบเหมือนกันทุกตัว = <span class="highlight-cyan">ไม่มีขั้ว</span> (เวกเตอร์หักล้างหมด) เช่น <span class="mono">CO₂, BF₃, CH₄, SF₆</span></li>
+            </ul>
+          </div>
+
+          <!-- Interactive Lab 8: Full 11 Shapes 3D Rotatable VSEPR + Polarity -->
+          <div class="lab-panel" id="lab8">
+            <div class="lab-header">
+              <div class="lab-title">🧪 ห้องทดลอง 3 มิติ (หมุนได้ 360°): รูปร่างโมเลกุล VSEPR ครบทั้ง 11 แบบ &amp; เวกเตอร์ขั้ว</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab8')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls">
+              <button class="action-btn selected" onclick="selectVSEPR('AB2', this)">AB₂ (BeCl₂)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB3', this)">AB₃ (BF₃)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB4', this)">AB₄ (CH₄)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB5', this)">AB₅ (PCl₅)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB6', this)">AB₆ (SF₆)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB2E', this)">AB₂E (SO₂)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB2E2', this)">AB₂E₂ (H₂O)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB3E', this)">AB₃E (NH₃)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB4E', this)">AB₄E (SF₄)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB3E2', this)">AB₃E₂ (ClF₃)</button>
+              <button class="action-btn" onclick="selectVSEPR('AB2E3', this)">AB₂E₃ (XeF₂)</button>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div>
+                <canvas id="canvas-vsepr" width="520" height="360" style="cursor:grab;"></canvas>
+                <div style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:6px;">🖱️ คลิกค้างแล้วลากบนโมเลกุลเพื่อหมุนดู 3 มิติ</div>
+              </div>
+              <div class="info-box" id="vsepr-detail-box">
+                <h4 id="vsepr-name" style="font-size:1.35rem; color:var(--accent-amber);">AB₂ — เส้นตรง (Linear)</h4>
+                <p><b>ตัวอย่างในชีท:</b> <span id="vsepr-ex" class="mono highlight-cyan">BeCl₂, CO₂</span></p>
+                <p><b>มุมพันธะ:</b> <span id="vsepr-angle" class="highlight-emerald">180°</span></p>
+                <p><b>วิธีคิดสูตรลัด 3 ขั้น:</b> <span id="vsepr-trick">Be อยู่หมู่ 2 (2 จุด) - จับ Cl 2 แขน = เหลือ 0 จุด (E = 0)</span></p>
+                <p><b>สภาพขั้วโมเลกุล:</b> <span id="vsepr-polar" class="highlight-cyan">โมเลกุลไม่มีขั้ว (เวกเตอร์ขั้ว 2 ข้างหักล้างกันหมด)</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>สูตรทั่วไป</th>
+                  <th>แขน (B)</th>
+                  <th>คู่โดดเดี่ยว (E)</th>
+                  <th>ชื่อรูปร่างโมเลกุล</th>
+                  <th>มุมพันธะ</th>
+                  <th>ตัวอย่าง</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">AB₂</td><td>2</td><td>0</td><td>เส้นตรง (Linear)</td><td>180°</td><td class="mono">BeCl₂, CO₂</td></tr>
+                <tr><td class="mono">AB₃</td><td>3</td><td>0</td><td>สามเหลี่ยมแบนราบ (Trigonal planar)</td><td>120°</td><td class="mono">BF₃, NO₃⁻</td></tr>
+                <tr><td class="mono">AB₄</td><td>4</td><td>0</td><td>ทรงสี่หน้า (Tetrahedral)</td><td>109.5°</td><td class="mono">CH₄, SiH₄, PO₄³⁻</td></tr>
+                <tr><td class="mono">AB₅</td><td>5</td><td>0</td><td>พีระมิดคู่ฐานสามเหลี่ยม</td><td>90°, 120°</td><td class="mono">PCl₅</td></tr>
+                <tr><td class="mono">AB₆</td><td>6</td><td>0</td><td>ทรงแปดหน้า (Octahedral)</td><td>90°</td><td class="mono">SF₆</td></tr>
+                <tr><td class="mono">AB₂E</td><td>2</td><td>1</td><td>มุมงอ (Bent / V-shaped)</td><td>&lt;120° (~119°)</td><td class="mono">SO₂, O₃</td></tr>
+                <tr><td class="mono">AB₂E₂</td><td>2</td><td>2</td><td>มุมงอ (Bent / V-shaped)</td><td>&lt;109.5° (104.5°)</td><td class="mono">H₂O, OF₂</td></tr>
+                <tr><td class="mono">AB₃E</td><td>3</td><td>1</td><td>พีระมิดฐานสามเหลี่ยม</td><td>&lt;109.5° (107°)</td><td class="mono">NH₃, PH₃, H₃O⁺</td></tr>
+                <tr><td class="mono">AB₄E</td><td>4</td><td>1</td><td>ทรงสี่หน้าบิดเบี้ยว (Seesaw)</td><td>&lt;90°, &lt;120°</td><td class="mono">SF₄</td></tr>
+                <tr><td class="mono">AB₃E₂</td><td>3</td><td>2</td><td>รูปตัวที (T-shaped)</td><td>&lt;90°</td><td class="mono">ClF₃, ICl₃</td></tr>
+                <tr><td class="mono">AB₂E₃</td><td>2</td><td>3</td><td>เส้นตรง (Linear)</td><td>180°</td><td class="mono">XeF₂, I₃⁻</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch7')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch9')">บทถัดไป: แรงระหว่างโมเลกุล &amp; ผลึก ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 9 ================= -->
+      <section class="chapter" id="ch9">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ชีทชุดที่ 2 • หน้า 19–23</span>
+              <h1 class="chapter-title">9. แรงยึดเหนี่ยวระหว่างโมเลกุล &amp; โครงผลึกร่างตาข่าย</h1>
+            </div>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">👀 สรุป 3 บรรทัดสำหรับคนนั่งหลังห้อง</div>
+            <ul class="tldr-list">
+              <li><b>ความแรงยึดเหนี่ยว:</b> <span class="highlight-rose">พันธะไฮโดรเจน (H-bond)</span> &gt; <span class="highlight-amber">แรงระหว่างขั้ว</span> &gt; <span class="highlight-cyan">แรงลอนดอน</span> (ยิ่งแรงมาก จุดเดือดยิ่งสูง)</li>
+              <li><b>พันธะไฮโดรเจน:</b> เกิดเมื่อ <span class="mono">H</span> ต่อกับธาตุ EN สูงจัด 3 ตัวคือ <b>F, O, N</b> ทำให้ <span class="mono">H₂O, HF, NH₃</span> จุดเดือดสูงผิดปกติ</li>
+              <li><b>โครงผลึกร่างตาข่าย:</b> อะตอมยึดกันด้วยพันธะโคเวเลนต์ต่อเนื่อง (จุดหลอมเหลวสูงมาก) เช่น <b>เพชร</b> (ไม่นำไฟฟ้า) vs <b>แกรไฟต์</b> (นำไฟฟ้าได้)</li>
+            </ul>
+          </div>
+
+          <div class="grid-3">
+            <div class="info-box">
+              <h4>1️⃣ แรงแผ่กระจายลอนดอน</h4>
+              <p>พบใน <b>โมเลกุลไม่มีขั้วทุกชนิด</b> และแก๊สเฉื่อย เกิดจากขั้วชั่วคราว แรงเพิ่มขึ้นตาม <b>มวล/ขนาดโมเลกุล</b> เช่นจุดเดือด <span class="mono">F₂ &lt; Cl₂ &lt; Br₂ &lt; I₂</span></p>
+            </div>
+            <div class="info-box">
+              <h4>2️⃣ แรงระหว่างขั้ว (Dipole-Dipole)</h4>
+              <p>พบใน <b>โมเลกุลมีขั้วถาวร</b> ขั้วบวกดึงดูดขั้วลบของอีกโมเลกุล แรงกว่าแรงลอนดอนในขนาดที่ใกล้เคียงกัน เช่น <span class="mono">HCl</span> เดือดสูงกว่า <span class="mono">SiH₄</span></p>
+            </div>
+            <div class="info-box">
+              <h4>3️⃣ พันธะไฮโดรเจน (H-Bond)</h4>
+              <p>พบเมื่อ <span class="mono">H</span> สร้างพันธะกับ <b>F, O หรือ N</b> เช่น <span class="mono">HF, H₂O, NH₃, CH₃OH, CH₃COOH</span> ทำให้จุดเดือดสูงโดดเด่น</p>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 9: Boiling Point Simulator -->
+          <div class="lab-panel" id="lab9">
+            <div class="lab-header">
+              <div class="lab-title">🧪 ห้องทดลองจุดเดือด: เทียบแรงยึดเหนี่ยวเมื่อเพิ่มอุณหภูมิ</div>
+              <button class="ctrl-btn" onclick="toggleFullscreen('lab9')">🔍 ขยายเต็มจอ</button>
+            </div>
+            <div class="lab-controls" style="align-items:center;">
+              <label style="font-weight:700;">อุณหภูมิ: <span id="temp-val" class="highlight-amber mono">-100 °C</span></label>
+              <input type="range" id="temp-slider" min="-200" max="130" value="-100" oninput="updateTempVal()" style="flex:1; min-width:220px; accent-color:var(--accent-amber);">
+              <button class="action-btn" onclick="setTempPreset(-180)">❄️ -180°C</button>
+              <button class="action-btn" onclick="setTempPreset(25)">🌤️ 25°C (อุณหภูมิห้อง)</button>
+              <button class="action-btn danger" onclick="setTempPreset(110)">🔥 110°C (น้ำเดือด)</button>
+            </div>
+            <canvas id="canvas-imf" width="900" height="300"></canvas>
+            <div class="lab-caption" id="caption-imf">เทียบ 3 สาร: CH₄ (ลอนดอน, เดือด -161°C) | HCl (ระหว่างขั้ว, เดือด -85°C) | H₂O (H-bond, เดือด 100°C)</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>สารโครงผลึกร่างตาข่าย</th>
+                  <th>โครงสร้าง &amp; พันธะ</th>
+                  <th>การนำไฟฟ้า</th>
+                  <th>จุดหลอมเหลว &amp; สมบัติเด่น</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>เพชร (Diamond)</b></td>
+                  <td>C 1 อะตอมจับ C อื่น 4 ตัว (ทรงสี่หน้า)</td>
+                  <td><span class="highlight-rose">ไม่นำไฟฟ้า</span> (ไม่มี e⁻ เหลือ)</td>
+                  <td>3,550°C แข็งที่สุดในธรรมชาติ</td>
+                </tr>
+                <tr>
+                  <td><b>แกรไฟต์ (Graphite)</b></td>
+                  <td>C 1 อะตอมจับ C อื่น 3 ตัว เรียงเป็นชั้นหกเหลี่ยม</td>
+                  <td><span class="highlight-emerald">นำไฟฟ้าได้</span> (เหลือ e⁻ อิสระ 1 ตัว)</td>
+                  <td>3,650°C ชั้นเลื่อนไถลได้ ใช้ทำไส้ดินสอ</td>
+                </tr>
+                <tr>
+                  <td><b>ฟูลเลอรีน (C₆₀)</b></td>
+                  <td>C 60 อะตอมต่อเป็นทรงกลมคล้ายลูกฟุตบอล</td>
+                  <td>เป็นสารกึ่งตัวนำ</td>
+                  <td>800°C ภายในกลวง บรรจุสารอื่นได้</td>
+                </tr>
+                <tr>
+                  <td><b>ซิลิคอนคาร์ไบด์ (SiC)</b></td>
+                  <td>Si และ C จับกันแบบโครงร่างตาข่าย</td>
+                  <td>เป็นสารกึ่งตัวนำ</td>
+                  <td>2,500°C แข็งเกือบเท่าเพชร ทนความร้อนสูง</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="action-btn" onclick="goChapter('ch8')">⬅ บทก่อนหน้า</button>
+            <button class="action-btn primary" onclick="goChapter('ch10')">ทำแบบฝึกหัดท้ายบท (12 ข้อ) ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAPTER 10: QUIZ ================= -->
+      <section class="chapter" id="ch10">
+        <div class="card">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-tag">ทบทวน &amp; เช็กความเข้าใจ</span>
+              <h1 class="chapter-title">📝 แบบฝึกหัดคัดตรงจากชีท (12 ข้อ)</h1>
+            </div>
+            <div style="font-family:'Prompt',sans-serif; font-weight:700; font-size:1.15rem; color:var(--accent-emerald);">
+              คะแนน: <span id="quiz-score">0</span> / 12
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ================= NAVIGATION & ACCESSIBILITY =================
+    function setFontScale(px) {
+      document.documentElement.style.setProperty('--base-font', px + 'px');
+      document.querySelectorAll('.topbar .ctrl-btn').forEach(b => {
+        if (b.id !== 'btn-theme') b.classList.remove('active');
+      });
+      if (px === 16) document.querySelectorAll('.topbar .ctrl-btn')[0].classList.add('active');
+      if (px === 18) document.getElementById('btn-font-md').classList.add('active');
+      if (px === 21) document.getElementById('btn-font-lg').classList.add('active');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('btn-theme');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        btn.textContent = '🌙 โหมดมืด (หลังห้อง)';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        btn.textContent = '☀️ โหมดสว่าง';
+      }
+    }
+
+    function toggleFullscreen(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('fullscreen');
+    }
+
+    function goChapter(targetId) {
+      document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+      document.getElementById(targetId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.target === targetId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => goChapter(btn.dataset.target));
+    });
+
+    // ================= LAB 1: LEWIS DOT & OCTET =================
+    let lewisType = 'NaCl';
+    let lewisProgress = 0;
+    let lewisAnimating = false;
+
+    function setLewisPair(type, btn) {
+      lewisType = type;
+      lewisProgress = 0;
+      lewisAnimating = false;
+      document.querySelectorAll('#lab1 .action-btn').forEach(b => {
+        if (!b.classList.contains('primary')) b.classList.remove('selected');
+      });
+      if (btn) btn.classList.add('selected');
+      drawLewis();
+    }
+
+    function triggerLewisAnim() {
+      lewisProgress = 0;
+      lewisAnimating = true;
+    }
+
+    function drawDotsAround(ctx, cx, cy, r, count, color, skipRight = 0) {
+      const positions = [
+        [0, -1], [0, -1], // top
+        [0, 1], [0, 1],   // bottom
+        [-1, 0], [-1, 0], // left
+        [1, 0], [1, 0]    // right
+      ];
+      const offsets = [-9, 9, -9, 9, -9, 9, -9, 9];
+      let drawn = 0;
+      for (let i = 0; i < 8 && drawn < count; i++) {
+        if (skipRight > 0 && i >= 8 - skipRight) continue;
+        const [dx, dy] = positions[i];
+        const px = cx + dx * r + (dx === 0 ? offsets[i] : 0);
+        const py = cy + dy * r + (dy === 0 ? offsets[i] : 0);
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        drawn++;
+      }
+    }
+
+    function drawLewis() {
+      const c = document.getElementById('canvas-lewis');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      if (lewisAnimating && lewisProgress < 1) {
+        lewisProgress = Math.min(1, lewisProgress + 0.025);
+      }
+
+      const cap = document.getElementById('caption-lewis');
+
+      if (lewisType === 'NaCl' || lewisType === 'MgO') {
+        const isMgO = lewisType === 'MgO';
+        const leftSym = isMgO ? 'Mg' : 'Na';
+        const rightSym = isMgO ? 'O' : 'Cl';
+        const transferCount = isMgO ? 2 : 1;
+        const rightInit = isMgO ? 6 : 7;
+
+        const lx = 260, rx = 620, cy = 165;
+        // Left atom
+        ctx.beginPath(); ctx.arc(lx, cy, 48, 0, Math.PI * 2);
+        ctx.fillStyle = '#1e293b'; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#fbbf24'; ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 28px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(leftSym, lx, cy);
+
+        // Right atom
+        ctx.beginPath(); ctx.arc(rx, cy, 52, 0, Math.PI * 2);
+        ctx.fillStyle = '#1e293b'; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(rightSym, rx, cy);
+
+        // Stationary dots on right
+        drawDotsAround(ctx, rx, cy, 66, rightInit, '#38bdf8');
+
+        // Moving electrons
+        for (let k = 0; k < transferCount; k++) {
+          const sx = lx + 64;
+          const sy = cy + (k === 0 ? -10 : 10);
+          const ex = rx - 66;
+          const ey = cy + (k === 0 ? -9 : 9);
+          const curX = sx + (ex - sx) * lewisProgress;
+          const curY = sy + (ey - sy) * lewisProgress - Math.sin(lewisProgress * Math.PI) * 55;
+
+          ctx.beginPath(); ctx.arc(curX, curY, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#fbbf24'; ctx.fill();
+        }
+
+        if (lewisProgress >= 1) {
+          ctx.fillStyle = '#34d399'; ctx.font = 'bold 22px Prompt';
+          ctx.fillText(isMgO ? '[Mg]²⁺' : '[Na]⁺', lx, cy - 82);
+          ctx.fillText(isMgO ? '[O]²⁻ (ครบ 8!)' : '[Cl]⁻ (ครบ 8!)', rx, cy - 86);
+          cap.textContent = isMgO
+            ? 'Mg (หมู่ 2) จ่าย 2e⁻ กลายเป็น Mg²⁺ ส่วน O (หมู่ 6) รับ 2e⁻ ครบ 8 กลายเป็น O²⁻ → เกิดพันธะไอออนิก MgO'
+            : 'Na (หมู่ 1) จ่าย 1e⁻ กลายเป็น Na⁺ ส่วน Cl (หมู่ 7) รับ 1e⁻ ครบ 8 กลายเป็น Cl⁻ → เกิดพันธะไอออนิก NaCl';
+        } else {
+          cap.textContent = `กำลังแสดง ${leftSym} (โลหะ) และ ${rightSym} (อโลหะ) — กดปุ่มสีเขียวเพื่อย้ายอิเล็กตรอน!`;
+        }
+      } else {
+        // Covalent sharing: Cl2, O2, N2
+        const pairs = lewisType === 'Cl2' ? 1 : (lewisType === 'O2' ? 2 : 3);
+        const sym = lewisType === 'Cl2' ? 'Cl' : (lewisType === 'O2' ? 'O' : 'N');
+        const nonShared = 8 - pairs * 2;
+
+        const dist = 280 - lewisProgress * 110;
+        const lx = 450 - dist / 2;
+        const rx = 450 + dist / 2;
+        const cy = 165;
+
+        // Overlap glow
+        if (lewisProgress > 0.5) {
+          ctx.beginPath(); ctx.ellipse(450, cy, 42, 58, 0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.16)'; ctx.fill();
+        }
+
+        [lx, rx].forEach((x, idx) => {
+          ctx.beginPath(); ctx.arc(x, cy, 52, 0, Math.PI * 2);
+          ctx.fillStyle = '#1e293b'; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+          ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 28px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(sym, x, cy);
+        });
+
+        // Outer lone electrons
+        for (let i = 0; i < nonShared; i++) {
+          const ang = Math.PI * 0.55 + (i / Math.max(1, nonShared - 1)) * Math.PI * 0.9;
+          const lpx = lx + Math.cos(ang) * 66;
+          const lpy = cy + Math.sin(ang) * 66;
+          ctx.beginPath(); ctx.arc(lpx, lpy, 6, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
+
+          const rpx = rx - Math.cos(ang) * 66;
+          const rpy = cy + Math.sin(ang) * 66;
+          ctx.beginPath(); ctx.arc(rpx, rpy, 6, 0, Math.PI * 2); ctx.fillStyle = '#a78bfa'; ctx.fill();
+        }
+
+        // Shared pairs in center
+        for (let p = 0; p < pairs; p++) {
+          const py = cy + (p - (pairs - 1) / 2) * 24;
+          const offset = 18 - lewisProgress * 10;
+          ctx.beginPath(); ctx.arc(450 - offset, py, 6.5, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
+          ctx.beginPath(); ctx.arc(450 + offset, py, 6.5, 0, Math.PI * 2); ctx.fillStyle = '#a78bfa'; ctx.fill();
+        }
+
+        if (lewisProgress >= 1) {
+          const bondLabel = pairs === 1 ? 'พันธะเดี่ยว (Cl–Cl)' : (pairs === 2 ? 'พันธะคู่ (O=O)' : 'พันธะสาม (N≡N)');
+          ctx.fillStyle = '#34d399'; ctx.font = 'bold 22px Prompt';
+          ctx.fillText(`${bondLabel} — ต่างฝ่ายต่างนับรวมได้ครบ 8e⁻!`, 450, 42);
+          cap.textContent = `${sym} ทั้ง 2 อะตอมนำอิเล็กตรอนมาแชร์ร่วมกัน ${pairs} คู่ (${pairs * 2} ตัว) ทำให้ทั้งคู่มีเวเลนซ์อิเล็กตรอนครบ 8!`;
+        } else {
+          cap.textContent = `อะตอมอโลหะ ${sym} + ${sym} — กด "▶ รวมตัวให้ครบ 8!" เพื่อดูการใช้เวเลนซ์อิเล็กตรอนร่วมกัน`;
+        }
+      }
+    }
+
+    // ================= LAB 2: METALLIC BOND =================
+    let metalShift = 0;
+    let metalTargetShift = 0;
+    let metalElecOn = false;
+    let metalLightOn = false;
+    const seaElectrons = Array.from({ length: 42 }, (_, i) => ({
+      x: (i * 97) % 860 + 20,
+      y: (i * 53) % 260 + 30,
+      vx: (Math.random() - 0.5) * 3.5,
+      vy: (Math.random() - 0.5) * 3.5
+    }));
+
+    function hammerMetal() {
+      metalTargetShift = metalTargetShift === 0 ? 75 : 0;
+      document.getElementById('caption-metal').textContent =
+        '🔨 เมื่อถูกทุบ ชั้นไอออนบวก (+) เลื่อนไถลไปด้านข้าง แต่ทะเลอิเล็กตรอน (e⁻) ยังคงล้อมรอบและยึดทุกอะตอมไว้ จึงไม่แตกหัก!';
+    }
+    function toggleMetalElec() {
+      metalElecOn = !metalElecOn;
+      const b = document.getElementById('btn-metal-elec');
+      b.textContent = `⚡ ปล่อยกระแสไฟฟ้า: ${metalElecOn ? 'เปิด' : 'ปิด'}`;
+      b.classList.toggle('selected', metalElecOn);
+      if (metalElecOn) {
+        document.getElementById('caption-metal').textContent =
+          '⚡ เมื่อต่อกับแหล่งกำเนิดไฟฟ้า เวเลนซ์อิเล็กตรอนอิสระจะไหลไปในทิศทางเดียวกันจากขั้วลบไปขั้วบวก โลหะจึงนำไฟฟ้าได้ดี!';
+      }
+    }
+    function toggleMetalLight() {
+      metalLightOn = !metalLightOn;
+      const b = document.getElementById('btn-metal-light');
+      b.textContent = `🔦 ฉายแสง (สะท้อนมันวาว): ${metalLightOn ? 'เปิด' : 'ปิด'}`;
+      b.classList.toggle('selected', metalLightOn);
+      if (metalLightOn) {
+        document.getElementById('caption-metal').textContent =
+          '🔦 เมื่อคลื่นแสงตกกระทบ กลุ่มเวเลนซ์อิเล็กตรอนอิสระจะดูดกลืนและปลดปล่อยคลื่นแสงออกมา ทำให้ผิวโลหะมันวาว!';
+      }
+    }
+    function resetMetal() {
+      metalTargetShift = 0; metalElecOn = false; metalLightOn = false;
+      document.getElementById('btn-metal-elec').textContent = '⚡ ปล่อยกระแสไฟฟ้า: ปิด';
+      document.getElementById('btn-metal-elec').classList.remove('selected');
+      document.getElementById('btn-metal-light').textContent = '🔦 ฉายแสง (สะท้อนมันวาว): ปิด';
+      document.getElementById('btn-metal-light').classList.remove('selected');
+    }
+
+    function drawMetal() {
+      const c = document.getElementById('canvas-metal');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      metalShift += (metalTargetShift - metalShift) * 0.1;
+
+      // Light reflection beams
+      if (metalLightOn) {
+        for (let i = 0; i < 5; i++) {
+          const bx = 220 + i * 115;
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(bx - 50, 10); ctx.lineTo(bx, 75); ctx.lineTo(bx + 55, 10); ctx.stroke();
+        }
+      }
+
+      // Draw cations grid (3 rows x 7 cols)
+      for (let r = 0; r < 3; r++) {
+        const rowShift = (2 - r) * (metalShift * 0.5);
+        for (let col = 0; col < 7; col++) {
+          const x = 160 + col * 92 + rowShift;
+          const y = 95 + r * 72;
+          ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2);
+          ctx.fillStyle = '#f59e0b'; ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = '#fef08a'; ctx.stroke();
+          ctx.fillStyle = '#090e1a'; ctx.font = 'bold 20px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('+', x, y);
+        }
+      }
+
+      // Electron sea
+      seaElectrons.forEach(e => {
+        if (metalElecOn) {
+          e.x += 5.5;
+          e.y += Math.sin(e.x * 0.05) * 1.2;
+          if (e.x > 880) e.x = 20;
+        } else {
+          e.x += e.vx;
+          e.y += e.vy;
+          if (e.x < 30 || e.x > 870) e.vx *= -1;
+          if (e.y < 30 || e.y > 290) e.vy *= -1;
+        }
+        ctx.beginPath(); ctx.arc(e.x, e.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fill();
+      });
+    }
+
+    // ================= LAB 3: IONIC FORMULA CROSSER =================
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+    function toSubscript(num) {
+      const map = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+      return String(num).split('').map(d => map[d] || d).join('');
+    }
+    function formatIonText(sym) {
+      return sym.replace(/(\d+)/g, m => toSubscript(m));
+    }
+    function updateIonicFormula() {
+      const [cSym, cChgStr, cTh, cEn, cPoly] = document.getElementById('sel-cation').value.split('|');
+      const [aSym, aChgStr, aTh, aEn, aPoly] = document.getElementById('sel-anion').value.split('|');
+      const cChg = parseInt(cChgStr, 10);
+      const aChg = parseInt(aChgStr, 10);
+
+      const g = gcd(cChg, aChg);
+      const cCount = aChg / g;
+      const aCount = cChg / g;
+
+      const cPart = cCount === 1 ? formatIonText(cSym) : (cPoly ? `(${formatIonText(cSym)})${toSubscript(cCount)}` : `${formatIonText(cSym)}${toSubscript(cCount)}`);
+      const aPart = aCount === 1 ? formatIonText(aSym) : (aPoly ? `(${formatIonText(aSym)})${toSubscript(aCount)}` : `${formatIonText(aSym)}${toSubscript(aCount)}`);
+
+      document.getElementById('ionic-step-text').textContent =
+        `ประจุบวก +${cChg} และ ประจุลบ -${aChg} → ไขว้ประจุได้อัตราส่วนอย่างต่ำ ${cCount} : ${aCount} (ผลรวมประจุ = 0)`;
+      document.getElementById('ionic-formula-out').textContent = cPart + aPart;
+      document.getElementById('ionic-name-out').textContent = `${cTh}${aTh} (${cEn} ${aEn})`;
+    }
+
+    // ================= LAB 4: BORN-HABER CYCLE =================
+    let bhCompound = 'NaCl';
+    let bhStep = 5;
+
+    const bhData = {
+      NaCl: {
+        title: 'NaCl (โซเดียมคลอไรด์)',
+        hf: -412,
+        steps: [
+          { label: '0. สารตั้งต้น: Na(s) + ½Cl₂(g)', y: 245, delta: '0 kJ', color: '#94a3b8' },
+          { label: '1. ระเหิด Na(s)→Na(g) [+107]', y: 215, delta: '+107 kJ (ดูด)', color: '#fb7185' },
+          { label: '2. ไอออไนเซชัน Na(g)→Na⁺(g) [+496]', y: 110, delta: '+496 kJ (ดูด)', color: '#fb7185' },
+          { label: '3. สลายพันธะ ½Cl₂(g)→Cl(g) [+121]', y: 72, delta: '+121 kJ (ดูด)', color: '#fb7185' },
+          { label: '4. สัมพรรคภาพ EA Cl(g)→Cl⁻(g) [-349]', y: 155, delta: '-349 kJ (คาย)', color: '#38bdf8' },
+          { label: '5. แลตทิช Na⁺+Cl⁻→NaCl(s) [-787]', y: 315, delta: '-787 kJ (คาย)', color: '#38bdf8' }
+        ]
+      },
+      CsF: {
+        title: 'CsF (ซีเซียมฟลูออไรด์ — โจทย์หน้า 16)',
+        hf: -555.5,
+        steps: [
+          { label: '0. สารตั้งต้น: Cs(s) + ½F₂(g)', y: 220, delta: '0 kJ', color: '#94a3b8' },
+          { label: '1. ระเหิด Cs(s)→Cs(g) [+76]', y: 198, delta: '+76 kJ (ดูด)', color: '#fb7185' },
+          { label: '2. ไอออไนเซชัน Cs(g)→Cs⁺(g) [+376]', y: 105, delta: '+376 kJ (ดูด)', color: '#fb7185' },
+          { label: '3. สลายพันธะ ½F₂(g)→F(g) [+79.5]', y: 75, delta: '+79.5 kJ (ดูด)', color: '#fb7185' },
+          { label: '4. สัมพรรคภาพ EA F(g)→F⁻(g) [-328]', y: 155, delta: '-328 kJ (คาย)', color: '#38bdf8' },
+          { label: '5. แลตทิช Cs⁺+F⁻→CsF(s) [-759]', y: 315, delta: '-759 kJ (คาย)', color: '#38bdf8' }
+        ]
+      }
+    };
+
+    function setBHCompound(comp) {
+      bhCompound = comp;
+      bhStep = 5;
+      document.getElementById('bh-nacl').classList.toggle('selected', comp === 'NaCl');
+      document.getElementById('bh-csf').classList.toggle('selected', comp === 'CsF');
+      document.getElementById('bh-step-num').textContent = bhStep;
+      drawBH();
+    }
+    function stepBH() {
+      bhStep = bhStep >= 5 ? 1 : bhStep + 1;
+      document.getElementById('bh-step-num').textContent = bhStep;
+      drawBH();
+    }
+    function resetBH() {
+      bhStep = 0;
+      document.getElementById('bh-step-num').textContent = 0;
+      drawBH();
+    }
+
+    function drawBH() {
+      const c = document.getElementById('canvas-bh');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const d = bhData[bhCompound];
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 18px Prompt'; ctx.textAlign = 'left';
+      ctx.fillText(`แผนภาพพลังงาน: ${d.title}`, 24, 30);
+
+      // Draw Energy Axis
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(45, 50); ctx.lineTo(45, 330); ctx.stroke();
+
+      for (let i = 0; i <= bhStep; i++) {
+        const st = d.steps[i];
+        const x1 = i <= 3 ? 80 + i * 75 : 460 + (i - 4) * 140;
+        const x2 = x1 + 150;
+
+        ctx.strokeStyle = st.color; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x1, st.y); ctx.lineTo(x2, st.y); ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px Prompt';
+        ctx.fillText(st.label, x1, st.y - 8);
+
+        if (i > 0) {
+          const prev = d.steps[i - 1];
+          const px = i <= 3 ? x1 + 25 : x1 + 30;
+          ctx.strokeStyle = st.color; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(px, prev.y); ctx.lineTo(px, st.y); ctx.stroke();
+        }
+      }
+
+      if (bhStep === 5) {
+        const y0 = d.steps[0].y;
+        const y5 = d.steps[5].y;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(150, y0); ctx.lineTo(150, y5); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 17px Prompt';
+        ctx.fillText(`ΔH_f รวม = ${d.hf} kJ/mol`, 162, (y0 + y5) / 2 + 5);
+      }
+    }
+
+    // ================= LAB 5: IONIC SHATTER & SOLUBILITY =================
+    let ionicSimMode = 'kbr';
+    let ionicSimProg = 0;
+    let ionicSimRunning = false;
+
+    function setIonicSim(mode) {
+      ionicSimMode = mode;
+      ionicSimProg = 0;
+      ionicSimRunning = false;
+      drawIonicProp();
+    }
+    function triggerIonicSim() {
+      ionicSimProg = 0;
+      ionicSimRunning = true;
+    }
+
+    function drawIonicProp() {
+      const c = document.getElementById('canvas-ionic-prop');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      if (ionicSimRunning && ionicSimProg < 1) {
+        ionicSimProg = Math.min(1, ionicSimProg + 0.02);
+      }
+
+      const cap = document.getElementById('caption-ionic-prop');
+
+      if (ionicSimMode === 'shatter') {
+        // 4x4 alternating grid, right half shifts down when struck
+        const shiftY = ionicSimProg < 0.4 ? (ionicSimProg / 0.4) * 52 : 52;
+        const repelX = ionicSimProg > 0.4 ? ((ionicSimProg - 0.4) / 0.6) * 90 : 0;
+
+        for (let r = 0; r < 4; r++) {
+          for (let col = 0; col < 4; col++) {
+            const isRight = col >= 2;
+            const isPlus = (r + col) % 2 === 0;
+            const x = 310 + col * 56 + (isRight ? repelX : 0);
+            const y = 65 + r * 54 + (isRight ? shiftY : 0);
+
+            ctx.beginPath(); ctx.arc(x, y, 23, 0, Math.PI * 2);
+            ctx.fillStyle = isPlus ? '#fb7185' : '#38bdf8'; ctx.fill();
+            ctx.fillStyle = '#090e1a'; ctx.font = 'bold 18px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(isPlus ? '+' : '-', x, y);
+          }
+        }
+        if (ionicSimProg > 0.4) {
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 20px Prompt';
+          ctx.fillText('⚡ ประจุเหมือนกัน (+ กับ +) เลื่อนมาชนกัน → ผลักแตกออก!', 450, 30);
+          cap.textContent = 'ผลึกไอออนิกเปราะ เพราะเมื่อถูกทุบ ชั้นไอออนประจุชนิดเดียวกันจะเลื่อนมาตรงกันและเกิดแรงผลักจนแตกออก';
+        } else {
+          cap.textContent = 'กด "▶ เริ่มจำลอง!" เพื่อดูผลึกไอออนิกก่อนและหลังถูกค้อนทุบ';
+        }
+      } else {
+        // LiBr (exothermic 28->33) vs KBr (endothermic 28->24)
+        const isLiBr = ionicSimMode === 'libr';
+        const temp = isLiBr ? (28 + ionicSimProg * 5).toFixed(1) : (28 - ionicSimProg * 4).toFixed(1);
+
+        // Beaker
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+        ctx.strokeRect(180, 50, 340, 230);
+        ctx.fillStyle = isLiBr ? 'rgba(251, 113, 133, 0.16)' : 'rgba(56, 189, 248, 0.16)';
+        ctx.fillRect(182, 85, 336, 193);
+
+        // Hydrated ions floating apart
+        const spread = ionicSimProg * 95;
+        const ions = [
+          { x: 310 - spread, y: 170 - spread * 0.4, label: isLiBr ? 'Li⁺' : 'K⁺', color: '#fbbf24' },
+          { x: 390 + spread, y: 170 + spread * 0.3, label: 'Br⁻', color: '#34d399' },
+          { x: 310 - spread * 0.7, y: 220 + spread * 0.2, label: 'Br⁻', color: '#34d399' },
+          { x: 390 + spread * 0.6, y: 135 - spread * 0.3, label: isLiBr ? 'Li⁺' : 'K⁺', color: '#fbbf24' }
+        ];
+
+        ions.forEach(ion => {
+          // Water shell
+          if (ionicSimProg > 0.25) {
+            for (let a = 0; a < 4; a++) {
+              const ang = a * Math.PI / 2 + ionicSimProg;
+              ctx.beginPath(); ctx.arc(ion.x + Math.cos(ang) * 32, ion.y + Math.sin(ang) * 32, 8, 0, Math.PI * 2);
+              ctx.fillStyle = '#38bdf8'; ctx.fill();
+            }
+          }
+          ctx.beginPath(); ctx.arc(ion.x, ion.y, 20, 0, Math.PI * 2);
+          ctx.fillStyle = ion.color; ctx.fill();
+          ctx.fillStyle = '#090e1a'; ctx.font = 'bold 14px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(ion.label, ion.x, ion.y);
+        });
+
+        // Thermometer on right
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(620, 50, 44, 220);
+        const barH = isLiBr ? 110 + ionicSimProg * 65 : 110 - ionicSimProg * 50;
+        ctx.fillStyle = isLiBr ? '#fb7185' : '#38bdf8';
+        ctx.fillRect(632, 260 - barH, 20, barH);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 24px Prompt'; ctx.textAlign = 'left';
+        ctx.fillText(`🌡️ ${temp} °C`, 685, 130);
+        ctx.font = 'bold 16px Prompt';
+        ctx.fillStyle = isLiBr ? '#fb7185' : '#38bdf8';
+        ctx.fillText(isLiBr ? 'คายพลังงาน (Hydration > Lattice)' : 'ดูดพลังงาน (Lattice > Hydration)', 685, 168);
+
+        cap.textContent = isLiBr
+          ? 'LiBr ละลายน้ำแล้วคายความร้อน (อุณหภูมิเพิ่ม 28°C → 33°C) เพราะพลังงานไฮเดรชันมากกว่าพลังงานแลตทิช'
+          : 'KBr ละลายน้ำแล้วดูดความร้อน (อุณหภูมิลดลง 28°C → 24°C) เพราะพลังงานแลตทิชมากกว่าพลังงานไฮเดรชัน';
+      }
+    }
+
+    // ================= LAB 6: H2 POTENTIAL ENERGY =================
+    function drawH2Graph() {
+      const c = document.getElementById('canvas-h2');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const dist = parseInt(document.getElementById('h2-slider').value, 10);
+      document.getElementById('h2-dist-val').textContent = dist + ' pm';
+
+      // Axes
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(80, 30); ctx.lineTo(80, 270); ctx.lineTo(820, 270); ctx.stroke();
+
+      // Zero energy line
+      const yZero = 115;
+      ctx.strokeStyle = '#475569'; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(80, yZero); ctx.lineTo(820, yZero); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Morse-like potential curve
+      function getEnergyY(r) {
+        // minimum at r=74 -> y=235, zero at r=200 -> y=115
+        const u = (r - 74) / 36;
+        const val = Math.pow(1 - Math.exp(-u), 2) - 1; // -1 at r=74, 0 at inf
+        return yZero - val * 120;
+      }
+
+      ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let r = 38; r <= 200; r += 2) {
+        const x = 80 + ((r - 30) / 175) * 720;
+        const y = getEnergyY(r);
+        if (r === 38) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Current marker
+      const cx = 80 + ((dist - 30) / 175) * 720;
+      const cy = getEnergyY(dist);
+      ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#fbbf24'; ctx.fill();
+
+      // Draw H atoms preview on top-right
+      const atomGap = dist * 0.65;
+      ctx.beginPath(); ctx.arc(680 - atomGap / 2, 65, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#38bdf8'; ctx.fill();
+      ctx.beginPath(); ctx.arc(680 + atomGap / 2, 65, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#34d399'; ctx.fill();
+      ctx.fillStyle = '#090e1a'; ctx.font = 'bold 16px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('H', 680 - atomGap / 2, 65);
+      ctx.fillText('H', 680 + atomGap / 2, 65);
+
+      const cap = document.getElementById('caption-h2');
+      if (dist < 62) {
+        cap.textContent = `ระยะ ${dist} pm (ใกล้เกินไป!): นิวเคลียสประจุบวกผลักกันอย่างรุนแรง พลังงานศักย์พุ่งสูงไม่เสถียร`;
+      } else if (dist <= 86) {
+        cap.textContent = `ระยะ ~74 pm (จุดต่ำสุด!): ความยาวพันธะ H–H = 74 pm และพลังงานพันธะ = 436 kJ/mol เสถียรที่สุด!`;
+      } else {
+        cap.textContent = `ระยะ ${dist} pm (ห่างกัน): อะตอม H ทั้งสองกำลังดึงดูดเข้าหากันเพื่อลดพลังงานศักย์`;
+      }
+    }
+
+    // ================= LAB 7: BOND ORDER =================
+    let currentBondOrder = 1;
+    function setBondType(order, btn) {
+      currentBondOrder = order;
+      document.querySelectorAll('#lab7 .action-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      drawBondOrder();
+    }
+    function drawBondOrder() {
+      const c = document.getElementById('canvas-bond');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const lenMap = { 1: 310, 2: 240, 3: 185 };
+      const dist = lenMap[currentBondOrder];
+      const lx = 450 - dist / 2;
+      const rx = 450 + dist / 2;
+      const cy = 120;
+
+      // Bond lines
+      ctx.strokeStyle = currentBondOrder === 1 ? '#38bdf8' : (currentBondOrder === 2 ? '#fbbf24' : '#34d399');
+      ctx.lineWidth = 6;
+      for (let i = 0; i < currentBondOrder; i++) {
+        const off = (i - (currentBondOrder - 1) / 2) * 16;
+        ctx.beginPath(); ctx.moveTo(lx, cy + off); ctx.lineTo(rx, cy + off); ctx.stroke();
+      }
+
+      [lx, rx].forEach(x => {
+        ctx.beginPath(); ctx.arc(x, cy, 38, 0, Math.PI * 2);
+        ctx.fillStyle = '#1e293b'; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#f8fafc'; ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 26px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('C', x, cy);
+      });
+
+      const info = {
+        1: 'พันธะเดี่ยว C–C: ยาวที่สุด (154 pm) แต่พลังงานน้อยสุด (348 kJ/mol)',
+        2: 'พันธะคู่ C=C: สั้นลง (134 pm) และแข็งแรงขึ้น (614 kJ/mol)',
+        3: 'พันธะสาม C≡C: สั้นที่สุด (120 pm) และแข็งแรงมากที่สุด (839 kJ/mol)'
+      };
+      document.getElementById('caption-bond').textContent = info[currentBondOrder];
+    }
+
+    // ================= LAB 8: 3D ROTATABLE VSEPR =================
+    let currentVSEPR = 'AB2';
+    let rotX = 0.25, rotY = 0.4;
+    let isDragging = false, lastMX = 0, lastMY = 0;
+
+    const vseprConfigs = {
+      AB2: {
+        name: 'AB₂ — เส้นตรง (Linear)', ex: 'BeCl₂, CO₂', angle: '180°',
+        trick: 'Be หมู่ 2 (2 จุด) - จับ Cl 2 แขน = เหลือ 0 คู่ (E = 0)',
+        polar: 'โมเลกุลไม่มีขั้ว (เวกเตอร์ขั้ว 2 ข้างหักล้างกันหมด)',
+        bonds: [[1,0,0], [-1,0,0]], lones: []
+      },
+      AB3: {
+        name: 'AB₃ — สามเหลี่ยมแบนราบ (Trigonal planar)', ex: 'BF₃, NO₃⁻', angle: '120°',
+        trick: 'B หมู่ 3 (3 จุด) - จับ F 3 แขน = เหลือ 0 คู่ (E = 0)',
+        polar: 'โมเลกุลไม่มีขั้ว (เมื่ออะตอมล้อมรอบเหมือนกันทั้ง 3 ตัว)',
+        bonds: [[0,-1,0], [0.866,0.5,0], [-0.866,0.5,0]], lones: []
+      },
+      AB4: {
+        name: 'AB₄ — ทรงสี่หน้า (Tetrahedral)', ex: 'CH₄, SiH₄, CCl₄', angle: '109.5°',
+        trick: 'C หมู่ 4 (4 จุด) - จับ H 4 แขน = เหลือ 0 คู่ (E = 0)',
+        polar: 'โมเลกุลไม่มีขั้ว (เมื่ออะตอมล้อมรอบเหมือนกันทั้ง 4 ตัว)',
+        bonds: [[0,-1,0], [0.94,0.33,0], [-0.47,0.33,0.81], [-0.47,0.33,-0.81]], lones: []
+      },
+      AB5: {
+        name: 'AB₅ — พีระมิดคู่ฐานสามเหลี่ยม', ex: 'PCl₅', angle: '90° และ 120°',
+        trick: 'P หมู่ 5 (5 จุด) - จับ Cl 5 แขน = เหลือ 0 คู่ (E = 0)',
+        polar: 'โมเลกุลไม่มีขั้ว (สมมาตรทั้งแนวตั้งและแนวนอน)',
+        bonds: [[0,-1,0], [0,1,0], [1,0,0], [-0.5,0,0.866], [-0.5,0,-0.866]], lones: []
+      },
+      AB6: {
+        name: 'AB₆ — ทรงแปดหน้า (Octahedral)', ex: 'SF₆', angle: '90°',
+        trick: 'S หมู่ 6 (6 จุด) - จับ F 6 แขน = เหลือ 0 คู่ (E = 0)',
+        polar: 'โมเลกุลไม่มีขั้ว (สมมาตรทุกแกน X, Y, Z)',
+        bonds: [[0,-1,0], [0,1,0], [1,0,0], [-1,0,0], [0,0,1], [0,0,-1]], lones: []
+      },
+      AB2E: {
+        name: 'AB₂E — มุมงอ (Bent / V-shaped)', ex: 'SO₂, O₃', angle: 'น้อยกว่า 120° (~119°)',
+        trick: 'S หมู่ 6 (6 จุด) - จับ O 2 ตัว (พันธะคู่ใช้ 4 จุด) = เหลือ 2 จุด (E = 1 คู่)',
+        polar: 'โมเลกุลมีขั้ว (มีอิเล็กตรอนคู่โดดเดี่ยว 1 คู่ด้านบน)',
+        bonds: [[0.866,0.5,0], [-0.866,0.5,0]], lones: [[0,-1,0]]
+      },
+      AB2E2: {
+        name: 'AB₂E₂ — มุมงอ (Bent / V-shaped)', ex: 'H₂O, OF₂', angle: 'น้อยกว่า 109.5° (104.5°)',
+        trick: 'O หมู่ 6 (6 จุด) - จับ H 2 แขน = เหลือ 4 จุด (E = 2 คู่)',
+        polar: 'โมเลกุลมีขั้วสูง (คู่โดดเดี่ยว 2 คู่ผลักแขนลงมา)',
+        bonds: [[0.82,0.57,0], [-0.82,0.57,0]], lones: [[0,-0.7,0.7], [0,-0.7,-0.7]]
+      },
+      AB3E: {
+        name: 'AB₃E — พีระมิดฐานสามเหลี่ยม', ex: 'NH₃, PH₃', angle: 'น้อยกว่า 109.5° (107°)',
+        trick: 'N หมู่ 5 (5 จุด) - จับ H 3 แขน = เหลือ 2 จุด (E = 1 คู่)',
+        polar: 'โมเลกุลมีขั้ว (เวกเตอร์ชี้ขึ้นรวมกันด้านบน)',
+        bonds: [[0.94,0.35,0], [-0.47,0.35,0.81], [-0.47,0.35,-0.81]], lones: [[0,-1,0]]
+      },
+      AB4E: {
+        name: 'AB₄E — ทรงสี่หน้าบิดเบี้ยว (Seesaw)', ex: 'SF₄', angle: '<90° และ <120°',
+        trick: 'S หมู่ 6 (6 จุด) - จับ F 4 แขน = เหลือ 2 จุด (E = 1 คู่)',
+        polar: 'โมเลกุลมีขั้ว (ไม่สมมาตร)',
+        bonds: [[0,-1,0], [0,1,0], [0.86,0,0.5], [0.86,0,-0.5]], lones: [[-1,0,0]]
+      },
+      AB3E2: {
+        name: 'AB₃E₂ — รูปตัวที (T-shaped)', ex: 'ClF₃, ICl₃', angle: 'น้อยกว่า 90°',
+        trick: 'Cl หมู่ 7 (7 จุด) - จับ F 3 แขน = เหลือ 4 จุด (E = 2 คู่)',
+        polar: 'โมเลกุลมีขั้ว (รูปตัว T ไม่หักล้างกัน)',
+        bonds: [[0,-1,0], [0,1,0], [1,0,0]], lones: [[-0.5,0,0.866], [-0.5,0,-0.866]]
+      },
+      AB2E3: {
+        name: 'AB₂E₃ — เส้นตรง (Linear)', ex: 'XeF₂, I₃⁻', angle: '180°',
+        trick: 'Xe หมู่ 8 (8 จุด) - จับ F 2 แขน = เหลือ 6 จุด (E = 3 คู่)',
+        polar: 'โมเลกุลไม่มีขั้ว (คู่โดดเดี่ยว 3 คู่หักล้างรอบเอว แขน 2 ข้างอยู่ตรงข้าม 180°)',
+        bonds: [[0,-1,0], [0,1,0]], lones: [[1,0,0], [-0.5,0,0.866], [-0.5,0,-0.866]]
+      }
+    };
+
+    function selectVSEPR(key, btn) {
+      currentVSEPR = key;
+      document.querySelectorAll('#lab8 .action-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      const cfg = vseprConfigs[key];
+      document.getElementById('vsepr-name').textContent = cfg.name;
+      document.getElementById('vsepr-ex').textContent = cfg.ex;
+      document.getElementById('vsepr-angle').textContent = cfg.angle;
+      document.getElementById('vsepr-trick').textContent = cfg.trick;
+      document.getElementById('vsepr-polar').textContent = cfg.polar;
+    }
+
+    function project3D(x, y, z) {
+      // Rotate Y
+      const x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
+      const z1 = x * Math.sin(rotY) + z * Math.cos(rotY);
+      // Rotate X
+      const y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
+      const z2 = y * Math.sin(rotX) + z1 * Math.cos(rotX);
+      const scale = 115;
+      return { px: 260 + x1 * scale, py: 180 + y2 * scale, z: z2 };
+    }
+
+    function drawVSEPR() {
+      const c = document.getElementById('canvas-vsepr');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      if (!isDragging) rotY += 0.008;
+
+      const cfg = vseprConfigs[currentVSEPR];
+      const items = [{ type: 'A', pos: project3D(0, 0, 0) }];
+      cfg.bonds.forEach(b => items.push({ type: 'B', pos: project3D(b[0], b[1], b[2]) }));
+      cfg.lones.forEach(l => items.push({ type: 'E', pos: project3D(l[0] * 0.85, l[1] * 0.85, l[2] * 0.85) }));
+
+      items.sort((a, b) => a.pos.z - b.pos.z);
+
+      const center = project3D(0, 0, 0);
+
+      items.forEach(it => {
+        if (it.type === 'B') {
+          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(center.px, center.py); ctx.lineTo(it.pos.px, it.pos.py); ctx.stroke();
+
+          ctx.beginPath(); ctx.arc(it.pos.px, it.pos.py, 22, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8'; ctx.fill();
+          ctx.fillStyle = '#090e1a'; ctx.font = 'bold 16px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('B', it.pos.px, it.pos.py);
+        } else if (it.type === 'E') {
+          ctx.beginPath(); ctx.arc(it.pos.px, it.pos.py, 26, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.28)'; ctx.fill();
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 15px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('E (••)', it.pos.px, it.pos.py);
+        } else {
+          ctx.beginPath(); ctx.arc(it.pos.px, it.pos.py, 28, 0, Math.PI * 2);
+          ctx.fillStyle = '#fb7185'; ctx.fill();
+          ctx.fillStyle = '#090e1a'; ctx.font = 'bold 18px Prompt'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('A', it.pos.px, it.pos.py);
+        }
+      });
+    }
+
+    const vCanvas = document.getElementById('canvas-vsepr');
+    if (vCanvas) {
+      vCanvas.addEventListener('mousedown', e => { isDragging = true; lastMX = e.clientX; lastMY = e.clientY; });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', e => {
+        if (!isDragging) return;
+        rotY += (e.clientX - lastMX) * 0.012;
+        rotX += (e.clientY - lastMY) * 0.012;
+        lastMX = e.clientX; lastMY = e.clientY;
+      });
+    }
+
+    // ================= LAB 9: IMF BOILING POINT =================
+    function updateTempVal() {
+      const t = document.getElementById('temp-slider').value;
+      document.getElementById('temp-val').textContent = t + ' °C';
+    }
+    function setTempPreset(t) {
+      document.getElementById('temp-slider').value = t;
+      updateTempVal();
+    }
+
+    const imfParticles = Array.from({ length: 24 }, (_, i) => ({
+      col: i % 3,
+      idx: Math.floor(i / 3),
+      x: 0, y: 0, phase: i * 0.9
+    }));
+
+    function drawIMF() {
+      const c = document.getElementById('canvas-imf');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const temp = parseInt(document.getElementById('temp-slider').value, 10);
+      const cols = [
+        { name: 'CH₄ (แรงลอนดอน)', bp: -161, x0: 150, color: '#38bdf8' },
+        { name: 'HCl (แรงระหว่างขั้ว)', bp: -85, x0: 450, color: '#fbbf24' },
+        { name: 'H₂O (พันธะไฮโดรเจน)', bp: 100, x0: 750, color: '#34d399' }
+      ];
+
+      cols.forEach((col, ci) => {
+        const isGas = temp >= col.bp;
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+        ctx.strokeRect(col.x0 - 115, 45, 230, 235);
+
+        ctx.fillStyle = col.color; ctx.font = 'bold 16px Prompt'; ctx.textAlign = 'center';
+        ctx.fillText(col.name, col.x0, 28);
+        ctx.fillStyle = isGas ? '#fb7185' : '#94a3b8'; ctx.font = 'bold 14px Prompt';
+        ctx.fillText(isGas ? `💨 แก๊ส (เดือดแล้ว! bp ${col.bp}°C)` : `💧 ของเหลว/แข็ง (bp ${col.bp}°C)`, col.x0, 265);
+      });
+
+      const now = Date.now() * 0.005;
+      imfParticles.forEach(p => {
+        const col = cols[p.col];
+        const isGas = temp >= col.bp;
+        const gx = col.x0 - 55 + (p.idx % 4) * 36;
+        const gy = 175 + Math.floor(p.idx / 4) * 34;
+
+        let px, py;
+        if (isGas) {
+          px = col.x0 + Math.sin(now * 1.4 + p.phase) * 85;
+          py = 145 + Math.cos(now * 1.7 + p.phase * 1.3) * 80;
+        } else {
+          px = gx + Math.sin(now * 3 + p.phase) * 3;
+          py = gy + Math.cos(now * 3 + p.phase) * 3;
+        }
+
+        ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2);
+        ctx.fillStyle = col.color; ctx.fill();
+      });
+    }
+
+    // ================= CHAPTER 10: 12-QUESTION QUIZ FROM WORKSHEET =================
+    const quizData = [
+      {
+        q: '1. ธาตุ X, Y, Z อยู่หมู่ IA, VIA และ VIIA ตามลำดับ สูตรสารประกอบไอออนิกที่เกิดจาก X กับ Y คือข้อใด? (แบบฝึกหัดหน้า 12)',
+        opts: ['XY', 'X₂Y', 'XY₂', 'X₂Y₃'],
+        ans: 1,
+        exp: 'X อยู่หมู่ IA มีประจุ +1 (X⁺) ส่วน Y อยู่หมู่ VIA มีประจุ -2 (Y²⁻) เมื่อไขว้ประจุจะได้สูตร X₂Y'
+      },
+      {
+        q: '2. สารประกอบไอออนิก Fe₂O₃ อ่านชื่อตามระบบ IUPAC ว่าอย่างไร? (แบบฝึกหัดหน้า 12)',
+        opts: ['ไดไอร์ออนไตรออกไซด์', 'ไอร์ออน (II) ออกไซด์', 'ไอร์ออน (III) ออกไซด์', 'ไอร์ออนออกไซด์'],
+        ans: 2,
+        exp: 'Fe เป็นโลหะแทรนซิชันที่มีหลายประจุ ในที่นี้ O มีประจุ -2 จำนวน 3 ตัว (-6) ดังนั้น Fe 2 ตัวต้องมีประจุตัวละ +3 จึงอ่านว่า ไอร์ออน (III) ออกไซด์'
+      },
+      {
+        q: '3. ปฏิกิริยาในข้อใดใช้พลังงานเท่ากับพลังงานแลตทิชของสารประกอบ LiF? (แบบฝึกหัดหน้า 16)',
+        opts: ['LiF(s) → Li(g) + F(g)', 'LiF(s) → Li(g) + ½F₂(g)', 'LiF(s) → Li⁺(g) + F⁻(g)', 'Li⁺(aq) + F⁻(aq) → LiF(s)'],
+        ans: 2,
+        exp: 'พลังงานแลตทิชคือพลังงานที่เกี่ยวข้องกับการแยกผลึกไอออนิกสถานะของแข็งออกเป็นไอออนบวกและไอออนลบในสถานะแก๊ส: LiF(s) → Li⁺(g) + F⁻(g)'
+      },
+      {
+        q: '4. เมื่อละลาย KBr ในน้ำ อุณหภูมิลดลงจาก 28°C เหลือ 24°C ข้อใดสรุปถูกต้อง? (แบบฝึกหัดหน้า 20)',
+        opts: ['เป็นกระบวนการคายพลังงาน', 'พลังงานแลตทิช > พลังงานไฮเดรชัน', 'พลังงานไฮเดรชัน > พลังงานแลตทิช', 'KBr ละลายได้ดีขึ้นเมื่อลดอุณหภูมิ'],
+        ans: 1,
+        exp: 'อุณหภูมิลดลงแสดงว่าเป็นการดูดพลังงาน (ดึงความร้อนจากน้ำไปใช้แยกผลึก) แสดงว่า พลังงานแลตทิช (ดูด) > พลังงานไฮเดรชัน (คาย)'
+      },
+      {
+        q: '5. เมื่อผสมสารละลาย LiCl(aq) กับ AgNO₃(aq) สมการไอออนิกสุทธิคือข้อใด? (แบบฝึกหัดหน้า 23)',
+        opts: ['Li⁺(aq) + NO₃⁻(aq) → LiNO₃(s)', 'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)', 'LiCl(aq) + AgNO₃(aq) → AgCl(s) + LiNO₃(aq)', 'ไม่เกิดตะกอน'],
+        ans: 1,
+        exp: 'Ag⁺ จับกับ Cl⁻ ได้ตะกอนสีขาวของ AgCl(s) ไม่ละลายน้ำ ส่วน Li⁺ และ NO₃⁻ ละลายน้ำได้จึงตัดทิ้ง'
+      },
+      {
+        q: '6. โมเลกุลโคเวเลนต์คู่ใดมีอะตอมกลาง "ไม่เป็นไปตามกฎออกเตต" ทั้งคู่? (ชีทชุดที่ 2 หน้า 4)',
+        opts: ['CH₄ และ NH₃', 'CO₂ และ H₂O', 'BeCl₂ และ SF₆', 'N₂ และ HCN'],
+        ans: 2,
+        exp: 'BeCl₂ มีเวเลนซ์อิเล็กตรอนรอบ Be เพียง 4 ตัว (น้อยกว่า 8) ส่วน SF₆ มีรอบ S ถึง 12 ตัว (เกิน 8)'
+      },
+      {
+        q: '7. สารประกอบโคเวเลนต์ P₄O₁₀ อ่านชื่อว่าอย่างไร? (ชีทชุดที่ 2 หน้า 8)',
+        opts: ['ฟอสฟอรัสออกไซด์', 'เตตระฟอสฟอรัสเดคอกไซด์', 'เพนตะฟอสฟอรัสออกไซด์', 'เตตระฟอสฟอรัสออกตะออกไซด์'],
+        ans: 1,
+        exp: '4 = tetra (เตตระ), 10 = deca (เดคะ) ตัดสระ a ท้ายคำหน้าออกไซด์เป็น เดคอกไซด์ → เตตระฟอสฟอรัสเดคอกไซด์'
+      },
+      {
+        q: '8. การสลายพันธะในโมเลกุลของ H₂O จำนวน 1 โมล ออกเป็นอะตอมเดี่ยว ต้องดูดพลังงานกี่ kJ? (แบบฝึกหัดหน้า 11, E(O-H) = 463 kJ/mol)',
+        opts: ['463 kJ', '926 kJ', '231.5 kJ', '1,389 kJ'],
+        ans: 1,
+        exp: 'ใน H₂O 1 โมเลกุล มีพันธะ O–H จำนวน 2 พันธะ จึงต้องใช้พลังงานดูดเข้าเพื่อสลาย = 2 × 463 = 926 kJ'
+      },
+      {
+        q: '9. โมเลกุลในข้อใดมีรูปร่างเป็น "มุมงอ (Bent)" และมีมุมพันธะประมาณ 104.5°?',
+        opts: ['BeCl₂', 'CO₂', 'H₂O', 'BF₃'],
+        ans: 2,
+        exp: 'H₂O มีสูตรทั่วไป AB₂E₂ อิเล็กตรอนคู่โดดเดี่ยว 2 คู่ผลักแขน H ทั้งสองให้หุบงอเหลือมุม 104.5°'
+      },
+      {
+        q: '10. โมเลกุลในข้อใดมีพันธะมีขั้ว แต่จัดเป็น "โมเลกุลไม่มีขั้ว" เพราะเวกเตอร์หักล้างกันหมด?',
+        opts: ['NH₃', 'CHCl₃', 'CCl₄', 'H₂O'],
+        ans: 2,
+        exp: 'CCl₄ มีรูปร่างทรงสี่หน้า (AB₄) อะตอมกลางไม่มีคู่โดดเดี่ยวและอะตอมล้อมรอบเป็น Cl เหมือนกันทั้ง 4 ตัว เวกเตอร์ขั้วจึงหักล้างกันเป็นศูนย์'
+      },
+      {
+        q: '11. เหตุใดน้ำ (H₂O) จึงมีจุดเดือด (100°C) สูงกว่า H₂S (-60°C) ทั้งที่มีมวลโมเลกุลน้อยกว่า? (ชวนคิดหน้า 19)',
+        opts: ['H₂O เป็นโมเลกุลไม่มีขั้ว', 'H₂O เกิดพันธะไฮโดรเจนระหว่างโมเลกุลได้', 'H₂S มีแรงลอนดอนน้อยกว่า H₂O', 'H₂O เป็นสารประกอบไอออนิก'],
+        ans: 1,
+        exp: 'ใน H₂O อะตอม H ต่อกับ O (ธาตุ EN สูงมาก) จึงเกิดพันธะไฮโดรเจนระหว่างโมเลกุลซึ่งแข็งแรงกว่าแรงระหว่างขั้วใน H₂S'
+      },
+      {
+        q: '12. อัญรูปของคาร์บอนชนิดใดที่สามารถ "นำไฟฟ้าได้" เพราะมีเวเลนซ์อิเล็กตรอนอิสระเหลืออยู่?',
+        opts: ['เพชร (Diamond)', 'แกรไฟต์ (Graphite)', 'ซิลิคอนคาร์ไบด์ (SiC)', 'มีเทน (CH₄)'],
+        ans: 1,
+        exp: 'ในแกรไฟต์ คาร์บอนแต่ละอะตอมสร้างพันธะกับคาร์บอนอื่นเพียง 3 ตัว จึงเหลืออิเล็กตรอนอิสระ 1 ตัวเคลื่อนที่ขนานไปกับชั้นโครงสร้างและนำไฟฟ้าได้'
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-opts" id="qopts-${idx}"></div>
+          <div class="quiz-exp" id="qexp-${idx}">💡 <b>เฉลยและวิธีคิด:</b> ${item.exp}</div>
+        `;
+        container.appendChild(div);
+
+        const optsWrap = div.querySelector(`#qopts-${idx}`);
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt';
+          btn.textContent = `${['ก.', 'ข.', 'ค.', 'ง.'][oIdx]} ${optText}`;
+          btn.onclick = () => {
+            if (answered.has(idx)) return;
+            answered.add(idx);
+            const allBtns = optsWrap.querySelectorAll('.quiz-opt');
+            if (oIdx === item.ans) {
+              btn.classList.add('correct');
+              score++;
+              document.getElementById('quiz-score').textContent = score;
+            } else {
+              btn.classList.add('wrong');
+              allBtns[item.ans].classList.add('correct');
+            }
+            document.getElementById(`qexp-${idx}`).style.display = 'block';
+          };
+          optsWrap.appendChild(btn);
+        });
+      });
+    }
+
+    // ================= MAIN ANIMATION LOOP =================
+    function mainLoop() {
+      drawLewis();
+      drawMetal();
+      drawIonicProp();
+      drawVSEPR();
+      drawIMF();
+      requestAnimationFrame(mainLoop);
+    }
+
+    // Initialize everything on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateIonicFormula();
+      drawBH();
+      drawH2Graph();
+      drawBondOrder();
+      renderQuiz();
+      mainLoop();
+    });
+  </script>
+</body>
+</html>
